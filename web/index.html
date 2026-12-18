@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Toti · Pilates, sauna y café en Wynwood, Miami</title>
-<meta name="claude:search" content="Landing page de concepto para Toti, un estudio de pilates reformer con sauna, spa y café de especialidad en Wynwood, Miami. Al hacer scroll se anima una clase de reformer, la temperatura de la sauna, la carta del café y un bowl de açaí. Incluye filtro de clases, precios mensuales o anuales y un formulario de reserva de ejemplo. Estilo cálido con ilustraciones planas en arena, madera, matcha y terracota.">
-<meta name="description" content="Toti es un estudio de pilates reformer en Wynwood, Miami, con sauna, spa y café de especialidad: matcha, tés, café, bollería y bowls de açaí.">
-<meta name="theme-color" content="#f1e8da">
-<link rel="stylesheet" href="font.css">
+<title>Toti · Pilates, sauna, spa y café en Wynwood, Miami</title>
+<meta name="claude:search" content="Web de concepto para Toti, un estudio de pilates reformer con sauna, spa y café de especialidad en Wynwood, Miami. Al hacer scroll la cámara entra desde la fachada iluminada al café y recorre la sala de pilates, la sauna y el spa. Incluye horario semanal de clases, precios y reserva de ejemplo. Estética oscura y cálida, con luz baja, madera y tipografía serif.">
+<meta name="description" content="Toti: pilates reformer, sauna finlandesa, spa y café de especialidad en Wynwood, Miami.">
+<meta name="theme-color" content="#14120f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script defer src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="nav" data-nav>
-  <a class="brand" href="#top" rel="home" aria-label="Toti, inicio">
-    <svg viewBox="0 0 120 44" aria-hidden="true"><path d="M4 10h30M19 10v30M44 25a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M74 10h30M89 10v30M114 18v22" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="114" cy="7" r="4.5" fill="currentColor"/></svg>
-  </a>
+  <a class="brand" href="#top" rel="home">TOTI</a>
   <nav aria-label="Principal">
     <ul>
-      <li><a href="#clases">Clases</a></li>
-      <li><a href="#calor">Sauna y spa</a></li>
       <li><a href="#cafe">Café</a></li>
+      <li><a href="#pilates">Pilates</a></li>
+      <li><a href="#sauna">Sauna</a></li>
+      <li><a href="#spa">Spa</a></li>
+      <li><a href="#horario">Horario</a></li>
       <li><a href="#precios">Precios</a></li>
-      <li><a href="#llegar">Cómo llegar</a></li>
     </ul>
   </nav>
   <a class="btn btn--small" href="#reservar">Reservar</a>
@@ -32,402 +32,283 @@
 
 <main id="main">
 
-<!-- 1 · Opening -->
-<section class="hero" id="top">
-  <h1 class="hero__title ts-title">
-      <span class="line"><span>Pilates, sauna y matcha</span></span>
-      <span class="line"><span>en Wynwood.</span></span>
-  </h1>
-  <div class="hero__words">
-    <p class="hero__lede">Una clase de reformer de 50 minutos, veinte de calor y un café para cerrar. Todo bajo el mismo techo en NW 2nd Ave, Miami.</p>
-    <div class="hero__actions">
-      <a class="btn" href="#reservar">Reservar primera clase · $25</a>
-      <a class="link" href="#horario">Ver horario de hoy</a>
-    </div>
-  </div>
+<!-- 1 · Entrada: de la calle al café -->
+<section class="scene entrance" id="top" data-scene="entrance" aria-labelledby="hero-title">
+  <div class="pin">
+    <div class="inside" aria-hidden="true"><img src="img/counter.webp" alt="" width="736" height="581"></div>
 
-  <figure class="hero__pair" aria-label="Ilustración: una máquina reformer y un vaso de matcha sobre el mismo suelo">
-    <div class="hero__objects">
-    <svg class="hero__reformer" viewBox="0 0 640 260" aria-hidden="true">
-      <g class="reformer" data-hero-reformer>
-        <rect x="20" y="150" width="600" height="22" rx="11" fill="var(--wood)"/>
-        <rect x="40" y="172" width="16" height="70" rx="6" fill="var(--wood-dark)"/>
-        <rect x="584" y="172" width="16" height="70" rx="6" fill="var(--wood-dark)"/>
-        <rect x="300" y="172" width="16" height="70" rx="6" fill="var(--wood-dark)"/>
-        <rect x="36" y="88" width="14" height="66" rx="7" fill="var(--ink)"/>
-        <rect x="24" y="80" width="40" height="14" rx="7" fill="var(--ink)"/>
-        <g class="springs" stroke="var(--clay)" stroke-width="4" fill="none" stroke-linecap="round">
-          <path class="spring" d="M62 132 h150"/>
-          <path class="spring" d="M62 140 h150"/>
-        </g>
-        <g class="carriage">
-          <rect x="200" y="112" width="250" height="34" rx="12" fill="var(--sand-deep)"/>
-          <rect x="216" y="102" width="70" height="18" rx="9" fill="var(--matcha)"/>
-          <rect x="296" y="96" width="14" height="22" rx="5" fill="var(--ink)"/>
-          <rect x="356" y="96" width="14" height="22" rx="5" fill="var(--ink)"/>
-        </g>
-        <path d="M600 150 v-60" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
-        <path d="M600 92 l-30 -40" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" class="rope"/>
-      </g>
-    </svg>
-    <svg class="hero__cup" viewBox="0 0 160 260" aria-hidden="true">
-      <g class="steam" fill="none" stroke="var(--ink)" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
-        <path d="M66 70c-10-14 10-22 0-38"/>
-        <path d="M92 74c-10-14 10-22 0-38"/>
-      </g>
-      <path d="M30 96h100l-12 146H42z" fill="var(--glass)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M36 150h88l-7 92H43z" fill="var(--matcha-light)"/>
-      <path d="M33 118h94l-3 32H36z" fill="#fbf6ee"/>
-      <rect x="24" y="86" width="112" height="14" rx="5" fill="var(--ink)"/>
-      <path d="M100 86l14-70" stroke="var(--clay)" stroke-width="7" stroke-linecap="round"/>
-    </svg>
-    <div class="hero__floor" aria-hidden="true"></div>
-    </div>
-    <figcaption>Reformer de madera y matcha latte con avena. Mismo suelo, misma mañana.</figcaption>
-  </figure>
-
-</section>
-
-<!-- 2 · Arrival -->
-<section class="arrival" aria-labelledby="arrival-title">
-  <div class="arrival__inner">
-    <h2 id="arrival-title" class="ts-title slide-in">Entras por el café.</h2>
-    <div class="arrival__text">
-      <p>La puerta de cristal de la esquina da a la barra. Huele a espresso y a bollos recién horneados. Al fondo, una escalera de terrazo sube a la sala de reformer; a la derecha, un pasillo de madera lleva a la sauna y a las cabinas de spa.</p>
-      <p>No hace falta clase para entrar: la cafetería abre a las 6:30 para todo el barrio.</p>
-    </div>
-  </div>
-  <div class="plan" aria-label="Plano del local">
-    <svg viewBox="0 0 900 360" role="img" aria-labelledby="plan-t">
-      <title id="plan-t">Plano: entrada y café en planta baja, sala de reformer arriba, sauna y spa al fondo</title>
-      <rect x="10" y="10" width="880" height="340" rx="22" fill="none" stroke="var(--ink)" stroke-width="3"/>
-      <g class="plan__room" style="--d:0"><rect x="30" y="30" width="300" height="300" rx="14" fill="var(--sand-deep)"/><text x="54" y="70">Café · planta baja</text><text x="54" y="96" class="small">Barra, 28 asientos, terraza</text></g>
-      <g class="plan__room" style="--d:1"><rect x="350" y="30" width="300" height="190" rx="14" fill="var(--matcha-light)"/><text x="374" y="70">Sala reformer · 1.ª planta</text><text x="374" y="96" class="small">14 máquinas, luz norte</text></g>
-      <g class="plan__room" style="--d:2"><rect x="350" y="240" width="300" height="90" rx="14" fill="var(--wood-light)"/><text x="374" y="280">Sauna finlandesa</text><text x="374" y="304" class="small">8 personas · 85 °C</text></g>
-      <g class="plan__room" style="--d:3"><rect x="670" y="30" width="200" height="300" rx="14" fill="var(--clay-light)"/><text x="694" y="70">Spa</text><text x="694" y="96" class="small">3 cabinas, baño frío</text></g>
-      <path class="plan__route" d="M180 350 V250 H340 V130 H500" fill="none" stroke="var(--clay)" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
-      <circle cx="180" cy="340" r="9" fill="var(--clay)"/>
-    </svg>
-  </div>
-</section>
-
-<!-- 3 · Activity: scrubbed reformer -->
-<section class="scrub reformer-scrub" id="clases" data-scrub aria-labelledby="clase-title">
-  <div class="sticky">
-    <div class="scrub__copy">
-      <h2 id="clase-title" class="ts-title">Una clase, de principio a fin.</h2>
-      <p class="scrub__intro">Baja despacio y mira cómo se mueve el carro. Cada clase sigue el mismo arco de 50 minutos; cambia la intensidad, no el orden.</p>
-      <ol class="steps" data-steps>
-        <li><span class="t">0–8 min</span><strong>Footwork</strong><span class="d">Calientas tobillos y cadera con dos muelles rojos.</span></li>
-        <li><span class="t">8–20 min</span><strong>The Hundred</strong><span class="d">Respiración y abdomen. Cien bombeos, ni uno menos.</span></li>
-        <li><span class="t">20–35 min</span><strong>Long stretch</strong><span class="d">Plancha sobre el carro; los hombros trabajan contra el muelle.</span></li>
-        <li><span class="t">35–45 min</span><strong>Elephant</strong><span class="d">Cadera arriba, espalda larga, el carro va y vuelve.</span></li>
-        <li><span class="t">45–50 min</span><strong>Estiramiento</strong><span class="d">Bajas pulsaciones. Te espera la sauna.</span></li>
-      </ol>
-    </div>
-    <figure class="scrub__stage" aria-hidden="true">
-      <svg viewBox="0 0 700 320">
-        <rect x="20" y="190" width="660" height="24" rx="12" fill="var(--wood)"/>
-        <rect x="44" y="214" width="16" height="80" rx="6" fill="var(--wood-dark)"/>
-        <rect x="640" y="214" width="16" height="80" rx="6" fill="var(--wood-dark)"/>
-        <rect x="40" y="120" width="14" height="74" rx="7" fill="var(--glass)"/>
-        <rect x="26" y="112" width="42" height="14" rx="7" fill="var(--glass)"/>
-        <g data-springs stroke-width="4" fill="none" stroke-linecap="round">
-          <path data-spring d="" stroke="var(--clay)"/>
-          <path data-spring d="" stroke="var(--clay)"/>
-          <path data-spring d="" stroke="var(--matcha)"/>
-        </g>
-        <g data-carriage>
-          <rect x="0" y="150" width="260" height="38" rx="13" fill="var(--sand-deep)"/>
-          <rect x="16" y="138" width="76" height="20" rx="10" fill="var(--matcha)"/>
-          <rect x="104" y="130" width="14" height="24" rx="5" fill="var(--glass)"/>
-          <rect x="168" y="130" width="14" height="24" rx="5" fill="var(--glass)"/>
-        </g>
-        <path d="M660 190 v-70" stroke="var(--glass)" stroke-width="8" stroke-linecap="round"/>
-      </svg>
-      <div class="meter"><span data-meter>0</span><small>min</small></div>
-    </figure>
-  </div>
-</section>
-
-<!-- 4 · Choice: classes with filter -->
-<section class="choice" id="horario" aria-labelledby="choice-title">
-  <div class="choice__head">
-    <h2 id="choice-title" class="ts-title">Elige tu clase.</h2>
-    <p>Cinco formatos, de 6:00 a 20:30. Filtra por nivel y mira el horario del día.</p>
-  </div>
-  <div class="filters" role="group" aria-label="Filtrar por nivel">
-    <button type="button" class="chip" aria-pressed="true" data-filter="all">Todas</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="inicio">Empiezo</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="medio">Ya he hecho</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="alto">Quiero sudar</button>
-  </div>
-  <div class="classes" data-classes>
-    <article class="class" data-level="inicio" style="--c:var(--sand-deep)">
-      <h3>Reformer Base</h3>
-      <p>La técnica primero: muelles, respiración y alineación. Ideal para tus tres primeras clases.</p>
-      <dl><div><dt>Duración</dt><dd>50 min</dd></div><div><dt>Intensidad</dt><dd><span class="dots" style="--n:1"></span></dd></div></dl>
-      <p class="times">7:00 · 12:15 · 18:00</p>
-    </article>
-    <article class="class" data-level="medio" style="--c:var(--matcha-light)">
-      <h3>Toti Flow</h3>
-      <p>Secuencias continuas sin pausas, con música de Little Havana a Brasil.</p>
-      <dl><div><dt>Duración</dt><dd>50 min</dd></div><div><dt>Intensidad</dt><dd><span class="dots" style="--n:2"></span></dd></div></dl>
-      <p class="times">6:00 · 9:30 · 17:00 · 19:15</p>
-    </article>
-    <article class="class" data-level="alto" style="--c:var(--clay-light)">
-      <h3>Jumpboard Burn</h3>
-      <p>Saltos tumbado sobre la tabla del reformer. Cardio sin impacto en rodillas.</p>
-      <dl><div><dt>Duración</dt><dd>45 min</dd></div><div><dt>Intensidad</dt><dd><span class="dots" style="--n:3"></span></dd></div></dl>
-      <p class="times">6:45 · 18:30 · 20:30</p>
-    </article>
-    <article class="class" data-level="inicio" style="--c:var(--wood-light)">
-      <h3>Pre y posnatal</h3>
-      <p>Grupos de 6 con fisioterapeuta. A partir de la semana 14 o seis semanas después del parto.</p>
-      <dl><div><dt>Duración</dt><dd>50 min</dd></div><div><dt>Intensidad</dt><dd><span class="dots" style="--n:1"></span></dd></div></dl>
-      <p class="times">Mar y jue · 10:45</p>
-    </article>
-    <article class="class" data-level="medio" style="--c:var(--acai-light)">
-      <h3>Stretch &amp; Sauna</h3>
-      <p>30 minutos de estiramiento en reformer y 20 de sauna guiada. El domingo perfecto.</p>
-      <dl><div><dt>Duración</dt><dd>50 min</dd></div><div><dt>Intensidad</dt><dd><span class="dots" style="--n:1"></span></dd></div></dl>
-      <p class="times">Sáb y dom · 10:00 · 16:00</p>
-    </article>
-  </div>
-  <p class="empty" data-empty hidden>No hay clases para ese nivel hoy.</p>
-</section>
-
-<!-- 5 · Heat: sauna & spa, colour warms with scroll -->
-<section class="scrub heat" id="calor" data-scrub aria-labelledby="heat-title">
-  <div class="sticky">
-    <div class="heat__dial" aria-hidden="true">
-      <span class="heat__num" data-temp>24</span><span class="heat__unit">°C</span>
-      <span class="heat__label" data-temp-label>Llegas de la clase</span>
-    </div>
-    <div class="heat__copy">
-      <h2 id="heat-title" class="ts-title">Calor, frío y silencio.</h2>
-      <p>Después de la clase, el pasillo de madera. Sauna finlandesa a 85&nbsp;°C, baño frío a 10&nbsp;°C y una tumbona junto a la ventana. Repite tres veces.</p>
-      <ul class="treatments">
-        <li><span>Sauna + baño frío · 45 min</span><span>$30</span></li>
-        <li><span>Masaje descontracturante · 60 min</span><span>$140</span></li>
-        <li><span>Drenaje linfático · 60 min</span><span>$150</span></li>
-        <li><span>Facial de vitamina C · 50 min</span><span>$120</span></li>
-        <li><span>Ritual Toti: clase + sauna + facial</span><span>$210</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · Café: horizontal menu track -->
-<section class="scrub cafe" id="cafe" data-scrub data-track aria-labelledby="cafe-title">
-  <div class="sticky">
-    <div class="cafe__head">
-      <h2 id="cafe-title" class="ts-title">El café de Toti.</h2>
-      <p>Abierto a todo el mundo, con clase o sin ella. Matcha ceremonial de Uji, café de tueste claro de Panamá y bollería que horneamos a las 5:00.</p>
-    </div>
-    <div class="track" data-track-inner>
-      <article class="menu-card" style="--bg:var(--matcha-light)">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="150" rx="70" ry="18" fill="var(--ink)" opacity=".12"/><path d="M40 90h120a60 56 0 0 1 -120 0z" fill="#efe6d6" stroke="var(--ink)" stroke-width="3"/><ellipse cx="100" cy="90" rx="60" ry="14" fill="var(--matcha)"/><path d="M84 88c8-6 24-6 32 0" stroke="#cfe0b2" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-        <h3>Matcha</h3>
-        <ul class="prices">
-          <li><span>Matcha ceremonial</span><span>$6.5</span></li>
-          <li><span>Matcha latte con avena</span><span>$7</span></li>
-          <li><span>Iced coco-matcha</span><span>$7.5</span></li>
-          <li><span>Matcha con fresa y leche</span><span>$8</span></li>
-        </ul>
-      </article>
-      <article class="menu-card" style="--bg:var(--sand-deep)">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="160" rx="64" ry="14" fill="var(--ink)" opacity=".12"/><path d="M56 74h88l-8 84H64z" fill="#fbf6ee" stroke="var(--ink)" stroke-width="3"/><path d="M144 92c22 0 22 34 0 34" fill="none" stroke="var(--ink)" stroke-width="3"/><ellipse cx="100" cy="76" rx="44" ry="8" fill="var(--wood-dark)"/><path d="M90 60c-8-10 8-16 0-28M110 60c-8-10 8-16 0-28" stroke="var(--ink)" stroke-opacity=".3" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-        <h3>Café</h3>
-        <ul class="prices">
-          <li><span>Espresso, Panamá Geisha</span><span>$4.5</span></li>
-          <li><span>Cortadito</span><span>$4</span></li>
-          <li><span>Flat white</span><span>$5.5</span></li>
-          <li><span>Cold brew con tónica</span><span>$6.5</span></li>
-        </ul>
-      </article>
-      <article class="menu-card" style="--bg:var(--clay-light)">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="150" rx="60" ry="14" fill="var(--ink)" opacity=".12"/><path d="M60 84h80l-6 66H66z" fill="var(--glass)" stroke="var(--ink)" stroke-width="3"/><path d="M63 110h74l-4 40H67z" fill="#c9733f" opacity=".8"/><path d="M118 84c4-14 18-22 30-20" stroke="var(--matcha)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-        <h3>Tés</h3>
-        <ul class="prices">
-          <li><span>Hojicha tostado</span><span>$5</span></li>
-          <li><span>Rooibos con naranja</span><span>$4.5</span></li>
-          <li><span>Té helado de hibisco</span><span>$5</span></li>
-          <li><span>Chai de la casa</span><span>$6</span></li>
-        </ul>
-      </article>
-      <article class="menu-card" style="--bg:var(--wood-light)">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="150" rx="70" ry="14" fill="var(--ink)" opacity=".12"/><path d="M40 140c0-50 120-50 120 0z" fill="#d79a4c" stroke="var(--ink)" stroke-width="3"/><path d="M64 120c12-20 60-20 72 0M76 104c10-10 38-10 48 0" stroke="#a8642a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-        <h3>Bollería</h3>
-        <ul class="prices">
-          <li><span>Croissant de mantequilla</span><span>$4.5</span></li>
-          <li><span>Pastelito de guayaba y queso</span><span>$4</span></li>
-          <li><span>Bollo de cardamomo</span><span>$5</span></li>
-          <li><span>Banana bread sin gluten</span><span>$5.5</span></li>
-        </ul>
-      </article>
-      <article class="menu-card menu-card--acai" style="--bg:var(--acai-light)">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="166" rx="74" ry="14" fill="var(--ink)" opacity=".12"/><path d="M28 96h144a72 66 0 0 1 -144 0z" fill="#fbf6ee" stroke="var(--ink)" stroke-width="3"/><ellipse cx="100" cy="96" rx="72" ry="16" fill="var(--acai)"/><g class="toppings"><circle cx="70" cy="92" r="9" fill="#f2d36b"/><circle cx="92" cy="86" r="7" fill="#e5484d"/><circle cx="116" cy="94" r="8" fill="#f2d36b"/><circle cx="134" cy="88" r="6" fill="#3f6b3a"/><rect x="80" y="96" width="30" height="5" rx="2.5" fill="#d79a4c"/></g></svg>
-        <h3>Bowls de açaí</h3>
-        <ul class="prices">
-          <li><span>Clásico: plátano, granola, miel</span><span>$12</span></li>
-          <li><span>Tropical: mango, piña, coco</span><span>$13</span></li>
-          <li><span>Proteico: mantequilla de cacahuete, cacao</span><span>$14</span></li>
-          <li><span>Pitaya rosa con frutos rojos</span><span>$13.5</span></li>
-        </ul>
-      </article>
-    </div>
-    <p class="cafe__hours">Café abierto de lunes a domingo, de 6:30 a 18:00.</p>
-  </div>
-</section>
-
-<!-- 7 · Bowl build: toppings drop with scroll -->
-<section class="scrub bowl" data-scrub aria-labelledby="bowl-title">
-  <div class="sticky">
-    <div class="bowl__copy">
-      <h2 id="bowl-title" class="ts-title">Tu bowl, capa a capa.</h2>
-      <p>Base de açaí de Pará sin azúcar añadido. Después, lo que quieras.</p>
-      <ol class="bowl__list" data-bowl-list>
-        <li>Açaí batido con plátano congelado</li>
-        <li>Granola de coco tostada en casa</li>
-        <li>Mango y fresa del Redland</li>
-        <li>Arándanos y kiwi</li>
-        <li>Miel de flor de naranjo de Florida</li>
-      </ol>
-    </div>
-    <figure class="bowl__stage" aria-hidden="true">
-      <svg viewBox="0 0 420 340">
-        <ellipse cx="210" cy="306" rx="170" ry="22" fill="var(--ink)" opacity=".12"/>
-        <g transform="translate(0 -18)"><g class="layer" style="--i:0"><ellipse cx="210" cy="150" rx="160" ry="34" fill="var(--acai)"/></g>
-        <g class="layer" style="--i:1"><path d="M90 146c20-14 60-20 80-8M200 132c30-10 80-6 100 10" stroke="#d79a4c" stroke-width="14" stroke-linecap="round" fill="none"/></g>
-        <g class="layer" style="--i:2"><circle cx="150" cy="138" r="18" fill="#f2b84b"/><circle cx="182" cy="128" r="16" fill="#f2b84b"/><path d="M240 120c10-12 30-12 34 4c-6 14-28 16-34-4z" fill="#e5484d"/><path d="M276 140c10-12 30-12 34 4c-6 14-28 16-34-4z" fill="#e5484d"/></g>
-        <g class="layer" style="--i:3"><circle cx="120" cy="150" r="8" fill="#3b4a8c"/><circle cx="134" cy="160" r="8" fill="#3b4a8c"/><circle cx="214" cy="150" r="8" fill="#3b4a8c"/><circle cx="226" cy="140" r="14" fill="#7aa04a"/><circle cx="226" cy="140" r="6" fill="#d8e6a4"/></g>
-        <g class="layer" style="--i:4"><path d="M120 132c40 20 120 24 190 0" stroke="#e8b84a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/></g></g>
-        <path d="M44 150h332a166 140 0 0 1 -332 0z" fill="#fbf6ee" stroke="var(--ink)" stroke-width="4"/>
-        <path d="M84 196c40 30 212 30 252 0" stroke="var(--clay)" stroke-width="5" fill="none" opacity=".6"/>
-      </svg>
-    </figure>
-  </div>
-</section>
-
-<!-- 8 · Timing & prices -->
-<section class="pricing" id="precios" aria-labelledby="precios-title">
-  <h2 id="precios-title" class="ts-title">Horarios y precios.</h2>
-  <div class="pricing__grid">
-    <div class="hours">
-      <h3>Horario</h3>
-      <dl>
-        <div><dt>Lunes a viernes</dt><dd>6:00 – 21:30</dd></div>
-        <div><dt>Sábado</dt><dd>7:30 – 19:00</dd></div>
-        <div><dt>Domingo</dt><dd>8:00 – 16:00</dd></div>
-        <div><dt>Café</dt><dd>Todos los días, 6:30 – 18:00</dd></div>
-        <div><dt>Sauna y spa</dt><dd>7:00 – 21:00 · sáb y dom hasta el cierre</dd></div>
-      </dl>
-    </div>
-    <div class="plans">
-      <div class="billing" role="group" aria-label="Forma de pago">
-        <button type="button" class="chip" aria-pressed="true" data-billing="month">Mensual</button>
-        <button type="button" class="chip" aria-pressed="false" data-billing="year">Anual · 2 meses gratis</button>
+    <div class="street" aria-hidden="true">
+      <div class="facade">
+        <div class="cornice">
+          <p class="sign">TOTI</p>
+          <p class="sign-sub">Pilates · Sauna · Spa · Café</p>
+        </div>
+        <div class="wall">
+          <span class="lamp lamp--l"></span>
+          <span class="lamp lamp--r"></span>
+          <div class="storefront">
+            <div class="glass"><img src="img/counter.webp" alt="" width="736" height="581"></div>
+            <div class="mullions"><i></i><i class="door"></i><i></i></div>
+          </div>
+          <p class="plaque">2410<br>NW 2nd Ave</p>
+        </div>
+        <div class="steps"><i></i><i></i></div>
       </div>
-      <ul class="plan-list">
-        <li class="plan-row">
-          <div><h3>Primera clase</h3><p>Una clase de cualquier formato, toalla y matcha incluidos.</p></div>
-          <p class="price"><span data-price data-month="25" data-year="25">$25</span><small data-unit>una vez</small></p>
-        </li>
-        <li class="plan-row">
-          <div><h3>Bono 10 clases</h3><p>Válido 4 meses. Compártelo con otra persona.</p></div>
-          <p class="price"><span data-price data-month="320" data-year="320">$320</span><small data-unit>una vez</small></p>
-        </li>
-        <li class="plan-row plan-row--main">
-          <div><h3>Toti Ilimitado</h3><p>Clases sin límite, sauna diaria y 15&nbsp;% en café y spa.</p></div>
-          <p class="price"><span data-price data-month="289" data-year="241">$289</span><small data-unit data-month-unit="al mes" data-year-unit="al mes, pago anual">al mes</small></p>
-        </li>
-        <li class="plan-row">
-          <div><h3>Solo calor</h3><p>Sauna y baño frío sin límite, sin clases.</p></div>
-          <p class="price"><span data-price data-month="119" data-year="99">$119</span><small data-unit data-month-unit="al mes" data-year-unit="al mes, pago anual">al mes</small></p>
-        </li>
+      <svg class="olive olive--l" viewBox="0 0 160 360"><use href="#olive"/></svg>
+      <svg class="olive olive--r" viewBox="0 0 160 360"><use href="#olive"/></svg>
+      <div class="sidewalk"></div>
+    </div>
+
+    <div class="hero-copy">
+      <h1 id="hero-title" class="display">Pilates, calor y <em>café</em> en Wynwood.</h1>
+      <p>Un estudio de reformer con sauna finlandesa, spa y una barra de café abierta al barrio. Abrimos a las 6:00.</p>
+      <div class="actions">
+        <a class="btn" href="#reservar">Primera clase · $25</a>
+        <a class="link" href="#horario">Ver horario</a>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Desliza para entrar</p>
+    <div class="arrived" aria-hidden="true">
+      <p class="kicker">Planta baja</p>
+      <p class="display">Recepción y café</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Café / recepción -->
+<section class="cafe" id="cafe" aria-labelledby="cafe-title">
+  <div class="cafe__intro">
+    <h2 id="cafe-title" class="display">La recepción es <em>un café.</em></h2>
+    <p>Recoges tu toalla en la barra y te llevas un matcha al salir. No hace falta clase para entrar: la cafetería abre a las 6:30 para todo el barrio, con 28 asientos y terraza a la sombra.</p>
+  </div>
+  <div class="collage">
+    <figure class="ph ph--tall" data-speed="-.06"><img src="img/coffee.webp" alt="Mesa de madera con flat white, iced latte, croissant y tarta de chocolate" width="736" height="1308" loading="lazy"></figure>
+    <figure class="ph ph--mid" data-speed=".08"><img src="img/matcha.webp" alt="Iced matcha latte en vaso de cristal estriado sobre mármol" width="736" height="830" loading="lazy"></figure>
+    <figure class="ph ph--small" data-speed="-.12"><img src="img/rolls.webp" alt="Rollos de canela recién horneados y crema de queso" width="736" height="980" loading="lazy"></figure>
+  </div>
+
+  <div class="menu" data-reveal>
+    <div class="menu__col">
+      <h3>Matcha y té</h3>
+      <ul class="list">
+        <li><span>Matcha ceremonial de Uji</span><span>$6.5</span></li>
+        <li><span>Iced matcha latte con avena</span><span>$7</span></li>
+        <li><span>Matcha con fresa</span><span>$8</span></li>
+        <li><span>Hojicha tostado</span><span>$5</span></li>
+        <li><span>Chai de la casa</span><span>$6</span></li>
+      </ul>
+    </div>
+    <div class="menu__col">
+      <h3>Café</h3>
+      <ul class="list">
+        <li><span>Espresso, Panamá Geisha</span><span>$4.5</span></li>
+        <li><span>Cortadito</span><span>$4</span></li>
+        <li><span>Flat white</span><span>$5.5</span></li>
+        <li><span>Iced latte</span><span>$6</span></li>
+        <li><span>Cold brew con tónica</span><span>$6.5</span></li>
+      </ul>
+    </div>
+    <div class="menu__col">
+      <h3>Bollería y bowls</h3>
+      <ul class="list">
+        <li><span>Croissant de mantequilla</span><span>$4.5</span></li>
+        <li><span>Rollo de canela</span><span>$5</span></li>
+        <li><span>Pastelito de guayaba</span><span>$4</span></li>
+        <li><span>Bowl de açaí, granola y plátano</span><span>$12</span></li>
+        <li><span>Bowl tropical de mango y coco</span><span>$13</span></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 9 · Getting there -->
-<section class="route" id="llegar" aria-labelledby="route-title">
-  <div class="route__copy">
-    <h2 id="route-title" class="ts-title">Cómo llegar.</h2>
-    <p class="route__addr">2410 NW 2nd Ave, Wynwood<br>Miami, FL 33127</p>
-    <ol class="route__steps">
-      <li><strong>En coche.</strong> Garaje de Wynwood en NW 24th St, a 2 minutos a pie. Te validamos 2 horas.</li>
-      <li><strong>En bici.</strong> Aparcabicis cubierto en la entrada del café, con candados prestados.</li>
-      <li><strong>En transporte.</strong> Metrobus línea 9, parada NW 2nd Ave &amp; 24th St, justo enfrente.</li>
-    </ol>
+<!-- 3 · Pilates: el arco se abre -->
+<section class="scene arch" id="pilates" data-scene="arch" aria-labelledby="pilates-title">
+  <div class="pin">
+    <div class="arch__photo"><img src="img/pilates.webp" alt="Sala de reformer con espejos en arco y luz cálida" width="736" height="1090"></div>
+    <div class="arch__copy">
+      <p class="kicker">Primera planta</p>
+      <h2 id="pilates-title" class="display">La sala de <em>reformer.</em></h2>
+    </div>
   </div>
-  <figure class="map" aria-label="Mapa esquemático de Wynwood con Toti marcado">
-    <svg viewBox="0 0 500 420" aria-hidden="true">
-      <rect width="500" height="420" rx="24" fill="var(--sand-deep)"/>
-      <g stroke="#fbf6ee" stroke-width="18" stroke-linecap="round">
-        <path d="M0 110H500M0 230H500M0 340H500"/>
-        <path d="M120 0V420M260 0V420M400 0V420"/>
-      </g>
-      <g fill="var(--ink)" font-size="13" font-family="Familjen Grotesk, sans-serif">
-        <text x="10" y="102">NW 25th St</text><text x="10" y="222">NW 24th St</text><text x="10" y="332">NW 23rd St</text>
-        <text x="268" y="20" transform="rotate(90 268 20)">NW 2nd Ave</text>
-      </g>
-      <rect x="140" y="250" width="100" height="70" rx="10" fill="var(--ink)" opacity=".18"/>
-      <text x="152" y="290" font-size="13" fill="var(--ink)" font-family="Familjen Grotesk, sans-serif">Garaje</text>
-      <path class="map__path" d="M190 250 V230 H260 V180" fill="none" stroke="var(--clay)" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 12"/>
-      <g class="map__pin">
-        <circle cx="290" cy="170" r="26" fill="var(--clay)"/>
-        <text x="290" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#fbf6ee" font-family="Familjen Grotesk, sans-serif">Toti</text>
-      </g>
-    </svg>
+</section>
+
+<section class="studio" aria-label="Detalles de la sala">
+  <div class="studio__text" data-reveal>
+    <p class="lead">Catorce reformers de madera frente a espejos en arco. Clases de 50 minutos para 14 personas como máximo, con una instructora que corrige muelle a muelle.</p>
+    <dl class="facts">
+      <div><dt>Reformers</dt><dd>14</dd></div>
+      <div><dt>Minutos</dt><dd>50</dd></div>
+      <div><dt>Clases al día</dt><dd>12</dd></div>
+    </dl>
+  </div>
+  <figure class="ph ph--wide" data-reveal>
+    <img src="img/mat.webp" alt="Clase de suelo en una sala con ventanales y palmeras" width="736" height="1067" loading="lazy">
+    <figcaption>Mat &amp; Stretch en la sala de ventanales, los sábados y domingos.</figcaption>
   </figure>
 </section>
 
-<!-- 10 · Visit: booking -->
-<section class="booking" id="reservar" aria-labelledby="book-title">
+<!-- 4 · Horario -->
+<section class="schedule" id="horario" aria-labelledby="horario-title">
+  <div class="schedule__head">
+    <h2 id="horario-title" class="display">Horario de la semana.</h2>
+    <p>Elige un día, mira las plazas libres y reserva desde la misma fila.</p>
+  </div>
+  <div class="days" role="tablist" aria-label="Día de la semana" data-days></div>
+  <div class="timetable" role="tabpanel" data-timetable aria-live="polite"></div>
+</section>
+
+<!-- 5 · Sauna -->
+<section class="scene heat" id="sauna" data-scene="heat" aria-labelledby="sauna-title">
+  <div class="pin">
+    <div class="heat__photo"><img src="img/sauna.webp" alt="Sauna de madera iluminada con tiras de luz cálida bajo los bancos" width="736" height="1250"></div>
+    <div class="heat__copy">
+      <p class="kicker">Pasillo de madera</p>
+      <h2 id="sauna-title" class="display">Sauna finlandesa.</h2>
+      <p class="heat__temp"><span data-temp>24</span><small>°C</small></p>
+      <p class="heat__label" data-temp-label>Llegas de la clase</p>
+    </div>
+  </div>
+</section>
+
+<section class="ritual" aria-label="Ritual de calor y frío">
+  <figure class="ph ph--hall" data-reveal><img src="img/sauna-hall.webp" alt="Pasillo del spa con sauna acristalada, toallas y velas" width="736" height="981" loading="lazy"></figure>
+  <div class="ritual__text" data-reveal>
+    <h3 class="display display--s">Tres rondas, sin prisa.</h3>
+    <ol class="rounds">
+      <li><span>15 min</span>Sauna a 85&nbsp;°C, banco alto.</li>
+      <li><span>2 min</span>Baño frío a 10&nbsp;°C.</li>
+      <li><span>10 min</span>Tumbona y agua con limón y menta.</li>
+    </ol>
+    <p class="note">Incluida en Toti Ilimitado. Sesión suelta de 45 minutos: $30.</p>
+  </div>
+</section>
+
+<!-- 6 · Spa -->
+<section class="spa" id="spa" aria-labelledby="spa-title">
+  <div class="spa__bg"><img src="img/bath.webp" alt="Bañera de piedra frente al mar al atardecer, con velas y albornoz" width="736" height="1308" loading="lazy"></div>
+  <div class="spa__grid">
+    <div class="spa__title">
+      <h2 id="spa-title" class="display">El <em>spa.</em></h2>
+      <p>Tres cabinas, una bañera de piedra y luz de vela. Reserva en recepción o aquí abajo.</p>
+    </div>
+    <article><h3>Masaje descontracturante</h3><p>Espalda, cuello y glúteos después del reformer.</p><p class="tag">60 min · $140</p></article>
+    <article><h3>Drenaje linfático</h3><p>Manual, piernas y abdomen. Ligero y lento.</p><p class="tag">60 min · $150</p></article>
+    <article><h3>Facial con luz roja</h3><p>Limpieza, vitamina C y mascarilla LED.</p><p class="tag">50 min · $120</p></article>
+    <article><h3>Ritual Toti</h3><p>Clase, tres rondas de sauna y facial. Una mañana entera.</p><p class="tag">3 h · $210</p></article>
+  </div>
+  <figure class="spa__water" data-reveal>
+    <img src="img/water.webp" alt="Botella de agua con limón, pepino y menta" width="736" height="1302" loading="lazy">
+    <figcaption>Agua con limón, pepino y menta en cada cabina.</figcaption>
+  </figure>
+</section>
+
+<!-- 7 · Precios -->
+<section class="prices" id="precios" aria-labelledby="precios-title">
+  <div class="prices__head">
+    <h2 id="precios-title" class="display">Precios.</h2>
+    <div class="toggle" role="group" aria-label="Forma de pago">
+      <button type="button" aria-pressed="true" data-billing="month">Mensual</button>
+      <button type="button" aria-pressed="false" data-billing="year">Anual · 2 meses gratis</button>
+    </div>
+  </div>
+  <ul class="plans">
+    <li class="plan" data-reveal>
+      <h3>Primera clase</h3>
+      <p class="amount"><span data-price data-month="25" data-year="25">$25</span></p>
+      <p class="per">una vez</p>
+      <ul><li>Cualquier formato</li><li>Toalla y matcha</li><li>Sauna después</li></ul>
+    </li>
+    <li class="plan" data-reveal>
+      <h3>Bono 10</h3>
+      <p class="amount"><span data-price data-month="320" data-year="320">$320</span></p>
+      <p class="per">válido 4 meses</p>
+      <ul><li>Compartible</li><li>Reserva con 7 días</li><li>10 % en café</li></ul>
+    </li>
+    <li class="plan plan--main" data-reveal>
+      <h3>Toti Ilimitado</h3>
+      <p class="amount"><span data-price data-month="289" data-year="241">$289</span></p>
+      <p class="per" data-per data-month-per="al mes" data-year-per="al mes, pago anual">al mes</p>
+      <ul><li>Clases sin límite</li><li>Sauna y baño frío diarios</li><li>15 % en café y spa</li></ul>
+    </li>
+    <li class="plan" data-reveal>
+      <h3>Solo calor</h3>
+      <p class="amount"><span data-price data-month="119" data-year="99">$119</span></p>
+      <p class="per" data-per data-month-per="al mes" data-year-per="al mes, pago anual">al mes</p>
+      <ul><li>Sauna sin límite</li><li>Baño frío</li><li>Sin clases</li></ul>
+    </li>
+  </ul>
+  <dl class="hours" data-reveal>
+    <div><dt>Lunes a viernes</dt><dd>6:00 – 21:30</dd></div>
+    <div><dt>Sábado</dt><dd>7:30 – 19:00</dd></div>
+    <div><dt>Domingo</dt><dd>8:00 – 16:00</dd></div>
+    <div><dt>Café</dt><dd>Todos los días, 6:30 – 18:00</dd></div>
+  </dl>
+</section>
+
+<!-- 8 · Cómo llegar -->
+<section class="visit" id="llegar" aria-labelledby="llegar-title">
+  <figure class="ph ph--beach" data-speed="-.05"><img src="img/miami-beach.webp" alt="Atardecer rosa en Miami Beach con palmeras y luces de neón" width="505" height="761" loading="lazy"></figure>
+  <div class="visit__text" data-reveal>
+    <h2 id="llegar-title" class="display">Cómo llegar.</h2>
+    <p class="addr">2410 NW 2nd Ave<br>Wynwood, Miami, FL 33127</p>
+    <ul class="list list--plain">
+      <li><span>Coche</span><span>Garaje de NW 24th St, 2 h validadas</span></li>
+      <li><span>Bici</span><span>Aparcabicis cubierto en la puerta</span></li>
+      <li><span>Bus</span><span>Metrobus 9, parada enfrente</span></li>
+      <li><span>Desde South Beach</span><span>15 min por la I-195</span></li>
+    </ul>
+  </div>
+  <figure class="ph ph--street" data-speed=".07"><img src="img/miami-street.webp" alt="Ocean Drive al atardecer con edificios art déco y coches clásicos" width="736" height="1312" loading="lazy"></figure>
+</section>
+
+<!-- 9 · Reserva -->
+<section class="booking" id="reservar" aria-labelledby="reservar-title">
   <div class="booking__intro">
-    <h2 id="book-title" class="ts-title">Reserva tu primera clase.</h2>
-    <p>$25, toalla y matcha incluidos. Llega 10 minutos antes; te enseñamos el reformer.</p>
+    <h2 id="reservar-title" class="display">Reserva tu <em>primera clase.</em></h2>
+    <p>$25 con toalla, matcha y sauna. Llega 10 minutos antes y te enseñamos el reformer.</p>
   </div>
   <form class="book" data-book novalidate>
-    <fieldset>
-      <legend>Clase</legend>
-      <div class="opts" data-opts="clase">
-        <label><input type="radio" name="clase" value="Reformer Base" checked><span>Reformer Base</span></label>
-        <label><input type="radio" name="clase" value="Toti Flow"><span>Toti Flow</span></label>
-        <label><input type="radio" name="clase" value="Jumpboard Burn"><span>Jumpboard Burn</span></label>
-        <label><input type="radio" name="clase" value="Stretch &amp; Sauna"><span>Stretch &amp; Sauna</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Día</legend>
-      <div class="opts opts--days" data-days></div>
-    </fieldset>
-    <fieldset>
-      <legend>Hora</legend>
-      <div class="opts" data-times></div>
-    </fieldset>
-    <label class="field"><span>Nombre</span><input id="nombre" name="nombre" autocomplete="name" required></label>
-    <label class="field"><span>Correo</span><input id="correo" name="correo" type="email" autocomplete="email" required></label>
-    <div class="summary" aria-live="polite">
-      <p data-summary>Reformer Base</p>
-      <button class="btn" type="submit">Confirmar · $25</button>
-      <p class="form-msg" data-msg role="status"></p>
+    <p class="picked" data-picked>Elige una clase en el horario o aquí:</p>
+    <label class="field"><span>Clase</span>
+      <select id="clase" name="clase" data-class-select></select>
+    </label>
+    <div class="row">
+      <label class="field"><span>Nombre</span><input id="nombre" name="nombre" autocomplete="name" required></label>
+      <label class="field"><span>Correo</span><input id="correo" name="correo" type="email" autocomplete="email" required></label>
     </div>
+    <button class="btn" type="submit">Confirmar reserva · $25</button>
+    <p class="msg" data-msg role="status"></p>
   </form>
 </section>
 
 </main>
 
 <footer class="footer">
-  <svg class="footer__mark" viewBox="0 0 120 44" aria-hidden="true"><path d="M4 10h30M19 10v30M44 25a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M74 10h30M89 10v30M114 18v22" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="114" cy="7" r="4.5" fill="currentColor"/></svg>
+  <p class="footer__brand">TOTI</p>
   <div class="footer__cols">
-    <p>2410 NW 2nd Ave, Wynwood, Miami<br><a href="tel:+13055550142">(305) 555-0142</a> · <a href="mailto:hola@toti.example">hola@toti.example</a></p>
-    <p><a href="#clases">Clases</a> · <a href="#calor">Sauna y spa</a> · <a href="#cafe">Café</a> · <a href="#precios">Precios</a></p>
+    <p>2410 NW 2nd Ave, Wynwood, Miami<br>(305) 555-0142 · hola@toti.example</p>
+    <p><a href="#cafe">Café</a> · <a href="#pilates">Pilates</a> · <a href="#sauna">Sauna</a> · <a href="#spa">Spa</a> · <a href="#precios">Precios</a></p>
   </div>
-  <p class="footer__note">Web de concepto. Dirección, horarios, precios y menú son datos de ejemplo.</p>
+  <p class="footer__note">Web de concepto. Dirección, horarios, precios y nombres son datos de ejemplo; las fotos son referencias de estilo y deben sustituirse por fotos propias del local.</p>
 </footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="olive" viewBox="0 0 160 360">
+    <path d="M44 260h72l-8 96H52z" fill="#151412"/>
+    <path d="M44 260h72" stroke="#3a352e" stroke-width="3"/>
+    <path d="M80 262V150M80 200l-22-34M80 182l26-30" stroke="#231d16" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#262a1d">
+      <ellipse cx="80" cy="96" rx="58" ry="62"/>
+      <ellipse cx="46" cy="140" rx="34" ry="30"/>
+      <ellipse cx="116" cy="132" rx="34" ry="32"/>
+    </g>
+    <g fill="#3a3f2a" opacity=".7">
+      <ellipse cx="64" cy="76" rx="22" ry="18"/><ellipse cx="106" cy="110" rx="18" ry="14"/><ellipse cx="40" cy="128" rx="14" ry="12"/>
+    </g>
+  </symbol>
+</svg>
+
+<script src="app.js" defer></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

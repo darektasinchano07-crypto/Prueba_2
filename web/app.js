@@ -1,228 +1,201 @@
-/* Toti — scroll-scrubbed scenes and small interactions. No dependencies. */
-(() => {
+/* Toti — scroll scenes, schedule and booking. No dependencies. */
+{
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => 1 - Math.pow(1 - t, 3);
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const span = (p, a, b) => clamp((p - a) / (b - a));
 
-  /* Nav: solid after the hero, hides on scroll down, returns on scroll up */
   const nav = document.querySelector('[data-nav]');
-  let lastY = scrollY;
-
-  /* Scrub sections: --p goes 0 → 1 while the sticky child is pinned */
-  const scrubs = [...document.querySelectorAll('[data-scrub]')];
+  const scenes = [...document.querySelectorAll('[data-scene]')];
+  const parallax = [...document.querySelectorAll('[data-speed]')];
   const progress = el => {
     const r = el.getBoundingClientRect();
-    const span = r.height - innerHeight;
-    return span > 0 ? clamp(-r.top / span) : 0;
+    const run = r.height - innerHeight;
+    return run > 0 ? clamp(-r.top / run) : 0;
   };
 
-  /* Reformer scene */
-  const reformer = document.querySelector('.reformer-scrub');
-  const carriage = reformer?.querySelector('[data-carriage]');
-  const springs = reformer ? [...reformer.querySelectorAll('[data-spring]')] : [];
-  const steps = reformer ? [...reformer.querySelectorAll('[data-steps] li')] : [];
-  const meter = reformer?.querySelector('[data-meter]');
-  const coil = (x0, x1, y, turns) => {
-    const len = x1 - x0, seg = len / (turns * 2);
-    let d = `M${x0} ${y}`;
-    for (let i = 1; i <= turns * 2; i++) d += ` L${(x0 + seg * i).toFixed(1)} ${y + (i % 2 ? -5 : 5)}`;
-    return d + ` L${x1} ${y}`;
-  };
-  function drawReformer(p) {
-    // The carriage goes out and back once per exercise, further as the class builds
-    const phase = p * steps.length;
-    const local = phase % 1;
-    const reach = [110, 150, 230, 190, 70][Math.min(steps.length - 1, Math.floor(phase))] ?? 70;
-    const x = 80 + Math.sin(local * Math.PI) * reach;
-    carriage?.setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
-    springs.forEach((s, i) => s.setAttribute('d', coil(54, x, 160 + i * 9, 9)));
-    const active = Math.min(steps.length - 1, Math.floor(phase));
-    steps.forEach((li, i) => li.classList.toggle('on', i === active));
-    if (meter) meter.textContent = Math.round(p * 50);
-  }
-
-  /* Heat scene: temperature follows the ritual, colour follows the temperature */
-  const heat = document.querySelector('.heat');
-  const tempEl = heat?.querySelector('[data-temp]');
-  const tempLabel = heat?.querySelector('[data-temp-label]');
+  /* Sauna ritual: the temperature follows the visit, the light follows the temperature */
+  const tempEl = document.querySelector('[data-temp]');
+  const tempLabel = document.querySelector('[data-temp-label]');
   const ritual = [
     { at: 0, t: 24, label: 'Llegas de la clase' },
-    { at: .2, t: 24, label: 'Entras en la sauna' },
-    { at: .5, t: 85, label: 'Sauna finlandesa · 15 min' },
-    { at: .62, t: 85, label: 'Sales al baño frío' },
-    { at: .78, t: 10, label: 'Baño frío · 2 min' },
-    { at: 1, t: 26, label: 'Tumbona junto a la ventana' }
+    { at: .15, t: 24, label: 'Entras en la sauna' },
+    { at: .5, t: 85, label: 'Banco alto, 15 minutos' },
+    { at: .6, t: 85, label: 'Sales al baño frío' },
+    { at: .78, t: 10, label: 'Baño frío, 2 minutos' },
+    { at: 1, t: 26, label: 'Tumbona y agua con menta' }
   ];
-  function drawHeat(p) {
+  function heat(el, p) {
     let i = 1;
     while (i < ritual.length - 1 && p > ritual[i].at) i++;
     const a = ritual[i - 1], b = ritual[i];
-    const t = lerp(a.t, b.t, ease(clamp((p - a.at) / (b.at - a.at))));
-    if (tempEl) tempEl.textContent = Math.round(t);
-    if (tempLabel) tempLabel.textContent = b.label;
-    heat.style.setProperty('--h', clamp((t - 10) / 75).toFixed(3));
+    const t = a.t + (b.t - a.t) * ease(span(p, a.at, b.at));
+    tempEl.textContent = Math.round(t);
+    tempLabel.textContent = b.label;
+    el.style.setProperty('--h', ((t - 10) / 75).toFixed(3));
   }
 
-  /* Café track: horizontal distance to travel */
-  const cafe = document.querySelector('[data-track]');
-  const track = cafe?.querySelector('[data-track-inner]');
-  const measureTrack = () => {
-    if (!track) return;
-    track.style.setProperty('--dist', Math.max(0, track.scrollWidth - innerWidth) + 'px');
+  const draw = {
+    entrance(el, p) {
+      const walk = easeInOut(span(p, .05, .72));
+      el.style.setProperty('--z', (1 + walk * 3.6).toFixed(3));
+      el.style.setProperty('--out', (1 - span(p, 0, .18)).toFixed(3));
+      el.style.setProperty('--in', ease(span(p, .38, .7)).toFixed(3));
+      el.style.setProperty('--arr', ease(span(p, .72, .88)).toFixed(3));
+    },
+    arch(el, p) {
+      el.style.setProperty('--a', (1 - easeInOut(span(p, .05, .7))).toFixed(3));
+      el.style.setProperty('--c', ease(span(p, .68, .88)).toFixed(3));
+    },
+    heat(el, p) {
+      el.style.setProperty('--p', p.toFixed(3));
+      heat(el, p);
+    }
   };
 
-  /* Bowl list */
-  const bowlItems = [...document.querySelectorAll('[data-bowl-list] li')];
-  const drawBowl = p => bowlItems.forEach((li, i) => li.classList.toggle('on', p * 5.4 - i > .4));
-
-  let frame = 0;
+  let lastY = scrollY, frame = 0;
   function update() {
     frame = 0;
     const y = scrollY;
-    if (nav) {
-      nav.toggleAttribute('data-scrolled', y > 40);
-      nav.toggleAttribute('data-hidden', y > innerHeight && y > lastY + 4);
-      if (y < lastY - 4) nav.removeAttribute('data-hidden');
-    }
+    nav.toggleAttribute('data-scrolled', y > 40);
+    if (y > innerHeight && y > lastY + 6) nav.setAttribute('data-hidden', '');
+    else if (y < lastY - 6 || y < innerHeight) nav.removeAttribute('data-hidden');
     lastY = y;
     if (reduced.matches) return;
-    for (const el of scrubs) {
-      const p = progress(el);
-      el.style.setProperty('--p', p.toFixed(4));
-      if (el === reformer) drawReformer(p);
-      else if (el === heat) drawHeat(p);
-      else if (el.classList.contains('bowl')) drawBowl(p);
+    for (const el of scenes) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -innerHeight || r.top > innerHeight * 2) continue;
+      draw[el.dataset.scene](el, progress(el));
+    }
+    for (const el of parallax) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+      const off = (r.top + r.height / 2 - innerHeight / 2) * +el.dataset.speed;
+      el.style.setProperty('--py', off.toFixed(1) + 'px');
     }
   }
   const request = () => { if (!frame) frame = requestAnimationFrame(update); };
-
   function settle() {
-    // Reduced motion: show every scene at its result
     if (!reduced.matches) return;
-    scrubs.forEach(el => el.style.setProperty('--p', 1));
-    drawReformer(.999);
-    steps.forEach(li => li.classList.add('on'));
-    if (heat) { heat.style.setProperty('--h', 1); if (tempEl) tempEl.textContent = 85; if (tempLabel) tempLabel.textContent = 'Sauna finlandesa · 15 min'; }
-    bowlItems.forEach(li => li.classList.add('on'));
+    for (const el of scenes) draw[el.dataset.scene](el, el.dataset.scene === 'entrance' ? 0 : 1);
+    heat(document.querySelector('.heat'), .5);
   }
-
   addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', () => { measureTrack(); request(); });
+  addEventListener('resize', request);
   reduced.addEventListener?.('change', () => { settle(); request(); });
-  document.fonts?.ready.then(() => { measureTrack(); request(); });
-  measureTrack(); settle(); update();
+  settle(); update();
 
-  /* Reveal on entry */
-  const revealTargets = document.querySelectorAll('.slide-in, .plan, .map, .choice__head, .class, .arrival__text, .route__copy, .pricing .ts-title, .hours, .plan-row, .booking__intro');
-  revealTargets.forEach((el, i) => {
-    if (!el.classList.contains('slide-in') && !el.matches('.plan, .map')) {
-      el.setAttribute('data-reveal', '');
-      if (el.matches('.class, .plan-row')) el.style.setProperty('--d', [...el.parentElement.children].indexOf(el));
-    }
-  });
+  /* Reveal */
+  const reveals = document.querySelectorAll('[data-reveal]');
+  reveals.forEach(el => { if (el.matches('.plan')) el.style.setProperty('--d', [...el.parentElement.children].indexOf(el)); });
   if ('IntersectionObserver' in window && !reduced.matches) {
     const io = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -12% 0px', threshold: .12 });
-    revealTargets.forEach(el => io.observe(el));
-  } else {
-    revealTargets.forEach(el => el.classList.add('in'));
-  }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: .1 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(el => el.classList.add('in'));
 
-  /* Class filter */
-  const classes = [...document.querySelectorAll('[data-classes] .class')];
-  const empty = document.querySelector('[data-empty]');
-  document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    const f = btn.dataset.filter;
-    let k = 0;
-    classes.forEach(c => {
-      const show = f === 'all' || c.dataset.level === f;
-      c.toggleAttribute('data-off', !show);
-      c.classList.remove('enter');
-      if (show) { c.classList.add('in'); void c.offsetWidth; c.style.setProperty('--k', k++); c.classList.add('enter'); }
-    });
-    if (empty) empty.hidden = k > 0;
-  }));
+  /* Schedule: a week of sample classes */
+  const classes = {
+    base: ['Reformer Base', 'Para empezar', 'Suave'],
+    flow: ['Toti Flow', 'Secuencias continuas', 'Medio'],
+    jump: ['Jumpboard Burn', 'Cardio en reformer', 'Intenso'],
+    mat: ['Mat & Stretch', 'Sala de ventanales', 'Suave'],
+    natal: ['Pre y posnatal', 'Con fisioterapeuta', 'Suave'],
+    heat: ['Stretch & Sauna', 'Clase + 20 min de sauna', 'Suave']
+  };
+  const teachers = ['Camila', 'Valentina', 'Andrés', 'Sofía', 'Daniela', 'Mateo'];
+  const weekday = [['6:00', 'flow'], ['7:00', 'base'], ['8:15', 'jump'], ['9:30', 'flow'], ['12:15', 'base'], ['17:00', 'flow'], ['18:00', 'base'], ['18:30', 'jump'], ['19:15', 'flow'], ['20:30', 'jump']];
+  const plan = [
+    [['8:30', 'mat'], ['10:00', 'heat'], ['11:15', 'flow'], ['16:00', 'heat']],
+    weekday, [...weekday.slice(0, 5), ['10:45', 'natal'], ...weekday.slice(5)], weekday,
+    [...weekday.slice(0, 5), ['10:45', 'natal'], ...weekday.slice(5)], weekday,
+    [['7:30', 'flow'], ['8:30', 'mat'], ['9:30', 'jump'], ['10:00', 'heat'], ['11:15', 'base'], ['16:00', 'heat']]
+  ];
+  const seed = (d, i) => (d * 7 + i * 13 + 5) % 15;
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const fmtDay = new Intl.DateTimeFormat('es-US', { weekday: 'short' });
+  const fmtDate = new Intl.DateTimeFormat('es-US', { day: 'numeric', month: 'short' });
+  const fmtLong = new Intl.DateTimeFormat('es-US', { weekday: 'long', day: 'numeric', month: 'long' });
+  const today = new Date();
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() + i); return d; });
+  const nowMin = today.getHours() * 60 + today.getMinutes();
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+
+  const slotsFor = (d, di) => plan[d.getDay()].map(([time, key], i) => {
+    const [name, sub, level] = classes[key];
+    const left = seed(di + d.getDate(), i);
+    const past = di === 0 && toMin(time) <= nowMin;
+    return { id: `${iso(d)}-${time}`, date: d, time, name, sub, level, left, past, teacher: teachers[(i + d.getDay()) % teachers.length] };
+  });
+
+  const daysEl = document.querySelector('[data-days]');
+  const table = document.querySelector('[data-timetable]');
+  const select = document.querySelector('[data-class-select]');
+  const picked = document.querySelector('[data-picked]');
+  let current = 0;
+
+  daysEl.innerHTML = days.map((d, i) => `<button type="button" role="tab" id="day-${i}" aria-selected="${i === 0}" data-day="${i}">${i === 0 ? 'Hoy' : fmtDay.format(d).replace('.', '')}<small>${fmtDate.format(d)}</small></button>`).join('');
+
+  function renderDay(i) {
+    current = i;
+    daysEl.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    table.setAttribute('aria-labelledby', `day-${i}`);
+    const slots = slotsFor(days[i], i);
+    table.innerHTML = slots.map((s, k) => {
+      const full = s.left === 0;
+      const state = s.past ? 'Terminada' : full ? 'Completa' : s.left <= 3 ? `Quedan ${s.left}` : `${s.left} plazas`;
+      return `<div class="slot" style="--k:${k}">
+        <time>${s.time}</time>
+        <p class="cls">${s.name}<small>${s.sub} · con ${s.teacher}</small></p>
+        <p class="lvl">${s.level}</p>
+        <p class="left${!s.past && !full && s.left <= 3 ? ' low' : ''}">${state}</p>
+        ${s.past ? '<span></span>' : `<button type="button" data-book="${s.id}"${full ? ' disabled' : ''}>${full ? 'Completa' : 'Reservar'}</button>`}
+      </div>`;
+    }).join('');
+  }
+  daysEl.addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) renderDay(+b.dataset.day); });
+  daysEl.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = (current + (e.key === 'ArrowRight' ? 1 : 6)) % 7;
+    renderDay(n); daysEl.children[n].focus();
+  });
+
+  /* Booking select: every open class this week */
+  const open = days.flatMap((d, i) => slotsFor(d, i)).filter(s => !s.past && s.left > 0);
+  const label = s => `${s.name} · ${fmtLong.format(s.date)} · ${s.time}`;
+  select.innerHTML = open.map(s => `<option value="${s.id}">${label(s)}</option>`).join('');
+  const describe = () => { const s = open.find(o => o.id === select.value); picked.textContent = s ? `${s.name}, ${fmtLong.format(s.date)} a las ${s.time} con ${s.teacher}.` : 'Elige una clase.'; };
+  select.addEventListener('change', describe);
+  table.addEventListener('click', e => {
+    const b = e.target.closest('[data-book]');
+    if (!b || b.disabled) return;
+    select.value = b.dataset.book; describe();
+    document.getElementById('reservar').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
+    setTimeout(() => document.getElementById('nombre').focus({ preventScroll: true }), reduced.matches ? 0 : 700);
+  });
+  renderDay(0); describe();
+
+  const form = document.querySelector('form[data-book]');
+  const msg = form.querySelector('[data-msg]');
+  form.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('input')].filter(i => !i.checkValidity());
+    bad.forEach(i => i.setAttribute('aria-invalid', 'true'));
+    if (bad.length) { msg.textContent = 'Falta tu nombre o un correo válido.'; bad[0].focus(); return; }
+    msg.textContent = `Gracias, ${form.elements.nombre.value.trim().split(' ')[0]}. Esto es una web de ejemplo: no se ha enviado ninguna reserva.`;
+  });
 
   /* Billing toggle */
   document.querySelectorAll('[data-billing]').forEach(btn => btn.addEventListener('click', () => {
     const mode = btn.dataset.billing;
     document.querySelectorAll('[data-billing]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    document.querySelectorAll('.plan-row').forEach(row => {
-      const price = row.querySelector('[data-price]');
-      const unit = row.querySelector('[data-unit]');
-      const next = '$' + price.dataset[mode];
-      if (price.textContent !== next) {
-        price.textContent = next;
-        price.classList.remove('flip'); void price.offsetWidth; price.classList.add('flip');
-      }
-      if (unit?.dataset[mode + 'Unit']) unit.textContent = unit.dataset[mode + 'Unit'];
+    document.querySelectorAll('[data-price]').forEach(p => {
+      const next = '$' + p.dataset[mode];
+      if (p.textContent !== next) { p.textContent = next; p.classList.remove('flip'); void p.offsetWidth; p.classList.add('flip'); }
     });
+    document.querySelectorAll('[data-per]').forEach(p => { p.textContent = p.dataset[mode + 'Per']; });
   }));
-
-  /* Booking */
-  const form = document.querySelector('[data-book]');
-  if (form) {
-    const schedule = {
-      'Reformer Base': ['7:00', '12:15', '18:00'],
-      'Toti Flow': ['6:00', '9:30', '17:00', '19:15'],
-      'Jumpboard Burn': ['6:45', '18:30', '20:30'],
-      'Stretch & Sauna': ['10:00', '16:00']
-    };
-    const weekend = new Set([0, 6]);
-    const daysEl = form.querySelector('[data-days]');
-    const timesEl = form.querySelector('[data-times]');
-    const summary = form.querySelector('[data-summary]');
-    const msg = form.querySelector('[data-msg]');
-    const fmtDay = new Intl.DateTimeFormat('es-US', { weekday: 'short' });
-    const fmtDate = new Intl.DateTimeFormat('es-US', { day: 'numeric', month: 'short' });
-    const fmtLong = new Intl.DateTimeFormat('es-US', { weekday: 'long', day: 'numeric', month: 'long' });
-    const today = new Date();
-    const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() + i); return d; });
-
-    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const option = (name, value, html, checked) =>
-      `<label><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${html}</span></label>`;
-
-    function renderDays() {
-      const cls = form.elements.clase.value;
-      const onlyWeekend = cls === 'Stretch & Sauna';
-      const current = form.elements.dia?.value;
-      const valid = days.filter(d => !onlyWeekend || weekend.has(d.getDay()));
-      const pick = valid.find(d => iso(d) === current) || valid[0];
-      daysEl.innerHTML = valid.map(d => {
-        const v = iso(d);
-        const label = d.toDateString() === today.toDateString() ? 'Hoy' : fmtDay.format(d).replace('.', '');
-        return option('dia', v, `${label}<small>${fmtDate.format(d)}</small>`, d === pick);
-      }).join('');
-    }
-    function renderTimes() {
-      const cls = form.elements.clase.value;
-      const current = form.elements.hora?.value;
-      const list = schedule[cls];
-      const keep = list.includes(current) ? current : list[0];
-      timesEl.innerHTML = list.map(t => option('hora', t, t, t === keep)).join('');
-    }
-    function renderSummary() {
-      const cls = form.elements.clase.value;
-      const d = new Date(form.elements.dia.value + 'T12:00:00');
-      summary.textContent = `${cls} · ${fmtLong.format(d)} · ${form.elements.hora.value}`;
-    }
-    form.addEventListener('change', e => {
-      if (e.target.name === 'clase') { renderDays(); renderTimes(); }
-      if (e.target.name !== 'nombre' && e.target.name !== 'correo') renderSummary();
-      msg.textContent = '';
-    });
-    form.addEventListener('input', e => { if (e.target.matches('.field input')) e.target.removeAttribute('aria-invalid'); });
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const bad = [...form.querySelectorAll('.field input')].filter(i => !i.checkValidity());
-      bad.forEach(i => i.setAttribute('aria-invalid', 'true'));
-      if (bad.length) { msg.textContent = 'Falta tu nombre o un correo válido.'; bad[0].focus(); return; }
-      msg.textContent = `Hecho, ${form.elements.nombre.value.trim().split(' ')[0]}. Esta es una web de ejemplo: no se ha enviado ninguna reserva.`;
-    });
-    renderDays(); renderTimes(); renderSummary();
-  }
-})();
+}
