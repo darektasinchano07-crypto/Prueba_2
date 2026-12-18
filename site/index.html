@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TOTI · Wellness club en Miami Beach — pilates, sauna, spa y café</title>
+    <meta name="description" content="Pilates reformer, sauna finlandesa, spa, masajes y café de especialidad en Collins Avenue, Miami Beach. Reserva tu primera visita por $25." />
+    <meta name="theme-color" content="#1c1915" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <!-- Loader -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader__door loader__door--l"></div>
+      <div class="loader__door loader__door--r"></div>
+      <div class="loader__inner">
+        <svg class="loader__arch" viewBox="0 0 96 144"><path d="M4 140V48A44 44 0 0 1 92 48V140" /></svg>
+        <div class="loader__logo" data-logo></div>
+        <div class="loader__meta"><span>Abriendo las puertas</span><span class="loader__pct">0</span></div>
+      </div>
+    </div>
+
+    <!-- 3D world -->
+    <canvas class="world" aria-hidden="true"></canvas>
+    <div class="world-fallback" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Cursor -->
+    <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+    <!-- Header -->
+    <header class="nav">
+      <a class="nav__logo" href="#top" aria-label="TOTI, inicio" data-logo></a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#cafe">Café</a>
+        <a href="#pilates">Pilates</a>
+        <a href="#sauna">Sauna</a>
+        <a href="#spa">Spa</a>
+        <a href="#masajes">Masajes</a>
+        <a href="#membresias">Membresías</a>
+      </nav>
+      <button class="btn btn--small btn--light nav__cta" data-book data-cursor="Reservar">Reservar</button>
+      <button class="nav__burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    </header>
+    <div class="mnav" hidden>
+      <nav aria-label="Menú móvil"></nav>
+    </div>
+
+    <!-- Route rail -->
+    <aside class="rail" aria-hidden="true">
+      <div class="rail__count"><span class="rail__now">00</span><span>/06</span></div>
+      <ol class="rail__list"></ol>
+    </aside>
+
+    <main id="main">
+      <!-- 0 · Hero / facade -->
+      <section class="scene hero" id="top" data-cam="0">
+        <div class="scene__copy hero__copy">
+          <p class="eyebrow" data-hero-eyebrow></p>
+          <h1 class="display hero__title" data-hero-title></h1>
+          <p class="lead" data-hero-lead></p>
+          <div class="hero__actions">
+            <button class="btn btn--light" data-book data-cursor="Reservar"><span data-hero-cta></span></button>
+            <a class="link-arrow" href="#membresias">Ver membresías</a>
+          </div>
+        </div>
+        <div class="hero__scroll"><span data-hero-hint></span><i></i></div>
+      </section>
+
+      <!-- Doors open -->
+      <section class="scene scene--tall doors" data-cam="1" data-chapter="doors">
+        <div class="scene__copy scene__copy--center sticky"></div>
+      </section>
+      <div class="cam-anchor" data-cam="2.35"></div>
+
+      <!-- 1 · Café -->
+      <section class="scene chapter" id="cafe" data-cam="3" data-chapter="cafe" data-rail="Café"></section>
+      <section class="sheet sheet--paper menu" data-cam="3.1" data-cam-end="3.45" aria-labelledby="menu-title">
+        <div class="sheet__head">
+          <p class="eyebrow">La carta</p>
+          <h2 class="display h2" id="menu-title">Café Toti</h2>
+          <p class="sheet__aside">Servimos desde las 7:00. Todo se puede pedir para llevar a la sauna o a la terraza.</p>
+        </div>
+        <div class="menu__tabs" role="tablist" aria-label="Categorías de la carta"></div>
+        <div class="menu__panel" role="tabpanel"></div>
+      </section>
+
+      <!-- Travel -->
+      <div class="travel" data-cam="3.55" data-cam-end="4.6"><span class="travel__word">Movimiento</span></div>
+
+      <!-- 2 · Pilates -->
+      <section class="scene chapter" id="pilates" data-cam="5" data-chapter="pilates" data-rail="Pilates"></section>
+      <section class="sheet sheet--paper classes" data-cam="5.08" data-cam-end="5.4" aria-labelledby="classes-title">
+        <div class="sheet__head">
+          <p class="eyebrow">Clases</p>
+          <h2 class="display h2" id="classes-title">Cinco formas de moverse</h2>
+        </div>
+        <ol class="class-list"></ol>
+        <div class="sched" id="horario">
+          <div class="sched__head">
+            <h3 class="display h3">Horario semanal</h3>
+            <p class="sched__note">Semana tipo · plazas en tiempo real (demo)</p>
+          </div>
+          <div class="sched__filters">
+            <div class="chips" data-filter="type" role="group" aria-label="Filtrar por tipo de clase"></div>
+            <div class="chips chips--level" data-filter="level" role="group" aria-label="Filtrar por nivel"></div>
+          </div>
+          <div class="sched__days" role="tablist" aria-label="Día"></div>
+          <div class="sched__grid"></div>
+          <p class="sched__empty" hidden>No hay clases con esos filtros. Prueba con otro nivel.</p>
+        </div>
+      </section>
+
+      <div class="travel" data-cam="5.5" data-cam-end="6.6"><span class="travel__word">Calor</span></div>
+
+      <!-- 3 · Sauna -->
+      <section class="scene chapter chapter--warm" id="sauna" data-cam="7" data-chapter="sauna" data-rail="Sauna"></section>
+      <section class="sheet sheet--amber sauna" data-cam="7.05" data-cam-end="7.4" aria-labelledby="sauna-title">
+        <div class="sauna__temp" aria-hidden="true"><span class="sauna__deg">24</span><span class="sauna__unit">°C</span></div>
+        <div class="sheet__head">
+          <p class="eyebrow">El ritual</p>
+          <h2 class="display h2" id="sauna-title">Calor, frío, descanso. Tres veces.</h2>
+        </div>
+        <div class="benefits"></div>
+        <div class="rows rows--dark sauna__sessions"></div>
+      </section>
+
+      <div class="travel" data-cam="7.5" data-cam-end="8.6"><span class="travel__word">Agua</span></div>
+
+      <!-- 4 · Spa -->
+      <section class="scene chapter" id="spa" data-cam="9" data-chapter="spa" data-rail="Spa"></section>
+      <section class="sheet sheet--glass spa" data-cam="9.05" data-cam-end="9.4" aria-labelledby="spa-title">
+        <div class="sheet__head">
+          <p class="eyebrow">Tratamientos</p>
+          <h2 class="display h2" id="spa-title">La carta del spa</h2>
+          <p class="sheet__aside">Incluyen acceso al circuito de agua el mismo día.</p>
+        </div>
+        <div class="rows spa__rows"></div>
+      </section>
+
+      <div class="travel" data-cam="9.5" data-cam-end="10.6"><span class="travel__word">Calma</span></div>
+
+      <!-- 5 · Masajes -->
+      <section class="scene chapter" id="masajes" data-cam="11" data-chapter="massage" data-rail="Masajes"></section>
+      <section class="sheet sheet--clay massages" data-cam="11.05" data-cam-end="11.4" aria-labelledby="mass-title">
+        <div class="sheet__head">
+          <p class="eyebrow">Carta de masajes</p>
+          <h2 class="display h2" id="mass-title">Elige la duración, nosotros el resto</h2>
+        </div>
+        <div class="mcards"></div>
+      </section>
+
+      <div class="travel travel--last" data-cam="11.5" data-cam-end="12.8"><span class="travel__word">Bahía</span></div>
+
+      <!-- 6 · Membresías -->
+      <section class="sheet sheet--night plans" id="membresias" data-cam="13" data-rail="Membresías" aria-labelledby="plans-title">
+        <div class="sheet__head sheet__head--center">
+          <p class="eyebrow">Membresías</p>
+          <h2 class="display h2" id="plans-title">Hazte de la casa</h2>
+          <div class="billing" role="group" aria-label="Periodo de pago">
+            <button class="billing__opt is-on" data-billing="month" aria-pressed="true">Mensual</button>
+            <button class="billing__opt" data-billing="year" aria-pressed="false">Anual <em>−2 meses</em></button>
+          </div>
+        </div>
+        <div class="plans__grid"></div>
+        <div class="passes"></div>
+      </section>
+
+      <!-- Reseñas -->
+      <section class="sheet sheet--night reviews" aria-labelledby="rev-title">
+        <div class="reviews__badge">Ejemplo · reseñas ficticias para esta web demo</div>
+        <h2 class="visually-hidden" id="rev-title">Reseñas</h2>
+        <div class="reviews__track" aria-live="polite"></div>
+        <div class="reviews__ctrl">
+          <button class="icon-btn" data-rev="prev" aria-label="Reseña anterior" data-cursor="Anterior">←</button>
+          <div class="reviews__dots"></div>
+          <button class="icon-btn" data-rev="next" aria-label="Reseña siguiente" data-cursor="Siguiente">→</button>
+        </div>
+      </section>
+
+      <!-- Cierre -->
+      <section class="sheet sheet--paper closing" id="visita" aria-labelledby="visit-title">
+        <div class="closing__cta">
+          <p class="eyebrow">Primera visita · $25</p>
+          <h2 class="display h1" id="visit-title">Te guardamos un reformer.</h2>
+          <button class="btn btn--dark btn--big" data-book data-cursor="Reservar">Reservar mi primera visita</button>
+        </div>
+        <div class="closing__grid">
+          <div class="faq">
+            <h3 class="display h3">Preguntas frecuentes</h3>
+            <div class="faq__list"></div>
+          </div>
+          <div class="visit">
+            <h3 class="display h3">Dónde estamos</h3>
+            <div class="map" aria-hidden="true"></div>
+            <address class="visit__addr"></address>
+            <dl class="visit__hours"></dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__top">
+        <form class="newsletter" novalidate>
+          <h3 class="display h3" data-nl-title></h3>
+          <p data-nl-body></p>
+          <div class="newsletter__row">
+            <label class="visually-hidden" for="nl-email">Correo electrónico</label>
+            <input id="nl-email" type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required />
+            <button class="btn btn--light" type="submit">Suscribirme</button>
+          </div>
+          <p class="newsletter__msg" role="status"></p>
+        </form>
+        <div class="footer__cols"></div>
+      </div>
+      <div class="footer__mark" data-logo aria-hidden="true"></div>
+      <div class="footer__legal"></div>
+    </footer>
+
+    <!-- Booking drawer -->
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+      <div class="drawer__scrim" data-close></div>
+      <div class="drawer__panel">
+        <button class="drawer__close icon-btn" data-close aria-label="Cerrar">×</button>
+        <div class="drawer__body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
