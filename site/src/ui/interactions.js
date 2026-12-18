@@ -20,14 +20,11 @@ export function initMenu() {
     panel.setAttribute('aria-labelledby', 'tab-' + id);
     const swap = () => {
       panel.innerHTML = renderMenuPanel(id);
+      bindPhoto(panel);
       if (reduced()) return;
-      gsap.from(panel.querySelectorAll('.mi'), { y: 18, opacity: 0, duration: 0.6, stagger: 0.04, ease: 'power3.out' });
-      const paths = panel.querySelectorAll('.menu__ill path, .menu__ill circle');
-      paths.forEach((p) => {
-        const L = p.getTotalLength ? p.getTotalLength() : 200;
-        gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' });
-      });
-      gsap.from(panel.querySelector('.menu__featured'), { y: 14, opacity: 0, duration: 0.7, delay: 0.15, ease: 'power3.out' });
+      gsap.from(panel.querySelectorAll('.mi'), { y: 22, opacity: 0, duration: 0.7, stagger: 0.045, ease: 'power3.out' });
+      gsap.fromTo(panel.querySelector('.menu__frame'), { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.1, ease: 'expo.out' });
+      gsap.fromTo(panel.querySelector('.menu__img.is-on'), { scale: 1.25 }, { scale: 1, duration: 1.6, ease: 'expo.out' });
     };
     if (first || reduced()) swap();
     else gsap.to(panel, { opacity: 0, duration: 0.18, onComplete: () => (swap(), gsap.to(panel, { opacity: 1, duration: 0.25 })) });
@@ -43,6 +40,63 @@ export function initMenu() {
     });
   });
   show(C.cafeMenu[0].id, true);
+}
+
+// Hover / focus a menu item → crossfade the big photo to that product.
+function bindPhoto(panel) {
+  const imgs = [...panel.querySelectorAll('.menu__img')];
+  const name = panel.querySelector('.menu__cap-name');
+  const priceEl = panel.querySelector('.menu__cap-price');
+  let cur = 0;
+  let shown = imgs[0].getAttribute('src');
+  const show = (li) => {
+    const url = li.dataset.img;
+    panel.querySelectorAll('.mi').forEach((m) => m.classList.toggle('is-active', m === li));
+    name.textContent = li.dataset.name;
+    priceEl.textContent = li.dataset.price;
+    if (url === shown) return;
+    shown = url;
+    const next = imgs[1 - cur];
+    const prev = imgs[cur];
+    next.src = url;
+    cur = 1 - cur;
+    const go = () => {
+      next.classList.add('is-on');
+      prev.classList.remove('is-on');
+      if (!reduced()) gsap.fromTo(next, { scale: 1.08 }, { scale: 1, duration: 1.2, ease: 'expo.out' });
+    };
+    if (next.complete) go();
+    else next.onload = go;
+  };
+  panel.querySelectorAll('.mi').forEach((li) => {
+    li.addEventListener('pointerenter', () => show(li));
+    li.addEventListener('focus', () => show(li));
+    li.addEventListener('click', () => show(li));
+  });
+}
+
+// ── Floating image preview on the class list (desktop) ──────
+export function initPeek() {
+  const peek = $('.peek');
+  if (!peek || !matchMedia('(hover: hover) and (pointer: fine)').matches || reduced()) return;
+  const im = peek.querySelector('img');
+  const xTo = gsap.quickTo(peek, 'x', { duration: 0.6, ease: 'power3' });
+  const yTo = gsap.quickTo(peek, 'y', { duration: 0.6, ease: 'power3' });
+  const rTo = gsap.quickTo(peek, 'rotation', { duration: 0.8, ease: 'power3' });
+  let lx = 0;
+  addEventListener('pointermove', (e) => {
+    xTo(e.clientX);
+    yTo(e.clientY);
+    rTo(gsap.utils.clamp(-8, 8, (e.clientX - lx) * 0.6));
+    lx = e.clientX;
+  });
+  $$('[data-peek]').forEach((el) => {
+    el.addEventListener('pointerenter', () => {
+      im.src = el.dataset.peek;
+      peek.classList.add('is-on');
+    });
+    el.addEventListener('pointerleave', () => peek.classList.remove('is-on'));
+  });
 }
 
 // ── Schedule ────────────────────────────────────────────────

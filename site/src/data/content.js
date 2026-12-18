@@ -27,70 +27,105 @@ export const brand = {
 };
 
 export const hero = {
-  eyebrow: 'Miami Beach · Desde 2026',
-  title: ['Entra despacio.', 'Sal de otra', 'manera.'],
+  eyebrow: 'Wellness club · Miami Beach',
+  title: ['Entra despacio.', 'Sal de otra manera.'],
   lead:
-    'Pilates, sauna, spa, masajes y un café de especialidad bajo el mismo techo. Un club pequeño, a la luz dorada de Collins Avenue.',
+    'Pilates reformer, sauna finlandesa, spa, masajes y un café de especialidad bajo el mismo techo. 1180 Collins Avenue.',
   cta: 'Reservar una visita',
-  scrollHint: 'Haz scroll para entrar',
+  scrollHint: 'Scroll para entrar',
 };
 
-// Capítulos del recorrido: la cámara se detiene en cada uno.
+// Fotografías (Unsplash, licencia libre). Rutas dentro de /public/img.
+export const photos = {
+  exterior: 'exterior',
+  lobby: 'lobby',
+  arch: 'arch',
+  cafeTable: 'cafe-table',
+  palms: 'palms',
+  beach: 'beach',
+  hero: 'hero',
+  pilates: ['pil-1', 'pil-2', 'pil-3', 'pil-4', 'pil-5', 'pil-studio', 'pil-wall', 'pil-mat'],
+  sauna: ['sau-1', 'sau-2', 'sau-bucket', 'sau-steam', 'sau-towel'],
+  spa: ['spa-pool', 'spa-tub', 'spa-water', 'spa-hall', 'spa-lap'],
+  massage: ['mas-stone', 'mas-oil', 'mas-hands', 'mas-room', 'mas-reed', 'mas-leaf'],
+};
+
+// Capítulos del recorrido: cada uno abre con una foto a pantalla completa.
 export const chapters = {
   doors: {
     eyebrow: 'La entrada',
     title: 'Las puertas se abren a las seis de la mañana.',
-    body: 'Dentro, la ciudad baja el volumen: piedra caliza, roble claro y el olor del primer espresso.',
+    body: 'Dentro, la ciudad baja el volumen: piedra caliza, roble claro, plantas y el olor del primer espresso.',
   },
   cafe: {
     index: '01',
     eyebrow: 'Recepción & Café Toti',
     title: 'Todo empieza en la barra.',
-    body: 'Café de tueste ligero de Huila y Sidama, matcha ceremonial de Uji y bollería que sale del horno a las 6:40. Para antes de clase, después de la sauna o simplemente porque sí.',
+    body: 'Café de tueste ligero de Huila y Sidama, matcha ceremonial de Uji, tés de hoja entera y agua de verdad. Para antes de clase, después de la sauna o porque sí.',
+    img: 'cafe-cover',
   },
   pilates: {
     index: '02',
     eyebrow: 'Sala de pilates',
     title: 'Doce reformers. Una luz que no tiene prisa.',
     body: 'Grupos de máximo doce personas, espejos en arco y ventanales hacia las palmeras. Clases para empezar de cero y para quien ya busca temblar.',
+    img: 'pil-1',
   },
   sauna: {
     index: '03',
     eyebrow: 'Sauna',
     title: 'Ochenta y cinco grados de silencio.',
-    body: 'Sauna finlandesa de madera de hinoki, ducha fría a 12 °C y una sala de descanso con infusiones. El contraste que el cuerpo recuerda toda la semana.',
+    body: 'Sauna finlandesa de madera clara, ducha fría a 12 °C y una sala de descanso con infusiones. El contraste que el cuerpo recuerda toda la semana.',
+    img: 'sau-1',
   },
   spa: {
     index: '04',
     eyebrow: 'Spa',
     title: 'Agua, piedra y nada más.',
     body: 'Una piscina de agua salina a 34 °C, cabinas de tratamiento y productos formulados en pequeños lotes. Aquí no hay música de ascensor.',
+    img: 'spa-pool',
   },
   massage: {
     index: '05',
     eyebrow: 'Masajes',
     title: 'Manos que escuchan.',
     body: 'Cuatro cabinas, velas de cera de abeja y terapeutas con más de diez años de oficio. Tú eliges la presión; ellos, el ritmo.',
+    img: 'mas-stone',
   },
 };
 
+// ── La barra: bebidas firma (galería horizontal) ─────────────
+export const signature = [
+  { name: 'Iced Latte', cat: 'Café', price: 6.5, img: 'c-icedlatte' },
+  { name: 'Strawberry Matcha', cat: 'Matcha', price: 8.5, img: 'm-strawberry' },
+  { name: 'Toti Cortado', cat: 'Café', price: 5.5, img: 'c-cortado' },
+  { name: 'Iced Matcha', cat: 'Matcha', price: 7.5, img: 'm-iced' },
+  { name: 'Electrolitos post-sauna', cat: 'Agua', price: 6, img: 'w-electro' },
+  { name: 'Hojicha', cat: 'Té', price: 5.5, img: 't-hojicha' },
+  { name: 'Coconut Matcha', cat: 'Matcha', price: 8.5, img: 'm-coconut' },
+  { name: 'Agua alcalina', cat: 'Agua', price: 4.5, img: 'w-alkaline' },
+  { name: 'Coconut Cold Brew', cat: 'Café', price: 7.5, img: 'c-coconut' },
+  { name: 'Toti Açaí Bowl', cat: 'Bowl', price: 14, img: 'b-acai' },
+];
+
 // ── Carta de Café Toti ───────────────────────────────────────
+// img: foto del producto (opcional; si falta se usa la portada de la categoría).
 export const cafeMenu = [
   {
     id: 'cafe',
     label: 'Cafés',
     intro: 'Tueste propio, origen único. Leche entera local, de avena o de macadamia sin coste extra.',
     featured: { name: 'Toti Cortado', note: 'La de la casa', price: 5.5 },
-    illustration: 'cup',
+    cover: 'c-pour',
     items: [
-      { name: 'Espresso', desc: 'Huila, Colombia. Panela, naranja sanguina.', price: 4 },
-      { name: 'Cortado', desc: 'Espresso doble y una nube de leche texturizada.', price: 5 },
-      { name: 'Flat White', desc: 'Doble ristretto, leche sedosa, 6 oz.', price: 6 },
-      { name: 'Cappuccino', desc: 'Espuma densa, canela de Ceilán opcional.', price: 6 },
-      { name: 'Iced Latte', desc: 'Espresso sobre hielo claro y leche fría.', price: 6.5, tags: ['Frío'] },
-      { name: 'Cold Brew', desc: '18 horas de infusión en frío. Cacao y ciruela.', price: 6.5, tags: ['Frío'] },
-      { name: 'Café Cubano', desc: 'Con espumita de azúcar moreno. Miami obliga.', price: 4.5 },
-      { name: 'Coconut Cold Brew', desc: 'Cold brew, agua de coco y sal de Maldon.', price: 7.5, tags: ['Frío', 'Vegano'] },
+      { name: 'Espresso', desc: 'Huila, Colombia. Panela, naranja sanguina.', price: 4, img: 'c-espresso' },
+      { name: 'Cortado', desc: 'Espresso doble y una nube de leche texturizada.', price: 5, img: 'c-cortado' },
+      { name: 'Flat White', desc: 'Doble ristretto, leche sedosa, 6 oz.', price: 6, img: 'c-flatwhite' },
+      { name: 'Cappuccino', desc: 'Espuma densa, canela de Ceilán opcional.', price: 6, img: 'c-cappuccino' },
+      { name: 'Iced Latte', desc: 'Espresso sobre hielo claro y leche fría.', price: 6.5, tags: ['Frío'], img: 'c-icedlatte' },
+      { name: 'Cold Brew', desc: '18 horas de infusión en frío. Cacao y ciruela.', price: 6.5, tags: ['Frío'], img: 'c-coldbrew' },
+      { name: 'Café Cubano', desc: 'Con espumita de azúcar moreno. Miami obliga.', price: 4.5, img: 'c-cubano' },
+      { name: 'Coconut Cold Brew', desc: 'Cold brew, agua de coco y sal de Maldon.', price: 7.5, tags: ['Frío', 'Vegano'], img: 'c-coconut' },
     ],
   },
   {
@@ -98,39 +133,54 @@ export const cafeMenu = [
     label: 'Matchas',
     intro: 'Matcha ceremonial de Uji, batido al momento con chasen de bambú.',
     featured: { name: 'Strawberry Matcha', note: 'El más pedido', price: 8.5 },
-    illustration: 'glass',
+    cover: 'matcha-top',
     items: [
-      { name: 'Matcha Ceremonial', desc: 'Usucha tradicional, solo agua a 75 °C.', price: 7 },
-      { name: 'Matcha Latte', desc: 'Caliente o con hielo. Avena por defecto.', price: 7.5 },
-      { name: 'Iced Matcha', desc: 'Matcha sobre leche fría en capas.', price: 7.5, tags: ['Frío'] },
-      { name: 'Strawberry Matcha', desc: 'Puré de fresa de Plant City, leche y matcha.', price: 8.5, tags: ['Frío'] },
-      { name: 'Coconut Matcha', desc: 'Leche de coco, agua de coco y un toque de vainilla.', price: 8.5, tags: ['Vegano'] },
-      { name: 'Matcha Tonic', desc: 'Tónica artesanal, yuzu y matcha.', price: 8, tags: ['Frío'] },
+      { name: 'Matcha Ceremonial', desc: 'Usucha tradicional, solo agua a 75 °C.', price: 7, img: 'm-ceremonial' },
+      { name: 'Matcha Latte', desc: 'Caliente o con hielo. Avena por defecto.', price: 7.5, img: 'm-latte' },
+      { name: 'Iced Matcha', desc: 'Matcha sobre leche fría en capas.', price: 7.5, tags: ['Frío'], img: 'm-iced' },
+      { name: 'Strawberry Matcha', desc: 'Puré de fresa de Plant City, leche y matcha.', price: 8.5, tags: ['Frío'], img: 'm-strawberry' },
+      { name: 'Coconut Matcha', desc: 'Leche de coco, agua de coco y un toque de vainilla.', price: 8.5, tags: ['Vegano'], img: 'm-coconut' },
+      { name: 'Matcha Tonic', desc: 'Tónica artesanal, yuzu y matcha.', price: 8, tags: ['Frío'], img: 'm-tonic' },
     ],
   },
   {
     id: 'te',
-    label: 'Tés & infusiones',
-    intro: 'Hojas enteras de pequeños productores, servidas en tetera de hierro.',
+    label: 'Tés',
+    intro: 'Hojas enteras de pequeños productores, servidas en tetera de cristal o hierro.',
     featured: { name: 'After-Sauna Blend', note: 'Para la sala de descanso', price: 6 },
-    illustration: 'pot',
+    cover: 't-hojicha',
     items: [
-      { name: 'Hojicha', desc: 'Té verde tostado, notas de caramelo.', price: 5.5 },
-      { name: 'Earl Grey de bergamota', desc: 'Darjeeling y bergamota de Calabria.', price: 5 },
-      { name: 'Jazmín Silver Needle', desc: 'Té blanco perfumado con flor de jazmín.', price: 6.5 },
-      { name: 'After-Sauna Blend', desc: 'Hierbaluisa, menta, jengibre y limón.', price: 6, tags: ['Sin cafeína'] },
-      { name: 'Chai de la casa', desc: 'Especias molidas en casa, leche de avena.', price: 6.5 },
+      { name: 'Hojicha', desc: 'Té verde tostado, notas de caramelo.', price: 5.5, img: 't-hojicha' },
+      { name: 'Earl Grey de bergamota', desc: 'Darjeeling y bergamota de Calabria.', price: 5, img: 't-earl' },
+      { name: 'Jazmín Silver Needle', desc: 'Té blanco perfumado con flor de jazmín.', price: 6.5, img: 't-jasmine' },
+      { name: 'After-Sauna Blend', desc: 'Hierbaluisa, lavanda, menta y limón.', price: 6, tags: ['Sin cafeína'], img: 't-sauna' },
+      { name: 'Chai de la casa', desc: 'Especias molidas en casa, leche de avena.', price: 6.5, img: 't-chai' },
+    ],
+  },
+  {
+    id: 'aguas',
+    label: 'Aguas',
+    intro: 'La bebida más importante del club. Agua de manantial, con gas, alcalina y nuestras infusiones frías.',
+    featured: { name: 'Electrolitos post-sauna', note: 'Después del ritual', price: 6 },
+    cover: 'w-still',
+    items: [
+      { name: 'Agua de la casa', desc: 'Filtrada y mineralizada en el club. Siempre en la mesa.', price: 0, img: 'w-pour' },
+      { name: 'Agua de manantial', desc: 'Sin gas, de baja mineralización. 750 ml.', price: 3.5, img: 'w-still' },
+      { name: 'Agua con gas', desc: 'Burbuja fina, rodaja de lima opcional. 750 ml.', price: 4, img: 'w-sparkling' },
+      { name: 'Agua alcalina pH 9', desc: 'Para después del reformer. 500 ml.', price: 4.5, img: 'w-alkaline' },
+      { name: 'Pepino & menta', desc: 'Infusión fría de pepino, menta y un punto de sal.', price: 5, img: 'w-cucumber' },
+      { name: 'Electrolitos post-sauna', desc: 'Agua, sal marina, limón y miel de azahar.', price: 6, tags: ['Sin azúcar añadido'], img: 'w-electro' },
     ],
   },
   {
     id: 'bolleria',
     label: 'Bollería',
     intro: 'Masa madre y mantequilla francesa. Horneado cada mañana en el obrador del club.',
-    featured: { name: 'Cinnamon Roll', note: 'Sale a las 6:40', price: 6 },
-    illustration: 'croissant',
+    featured: { name: 'Croissant de mantequilla', note: 'Sale a las 6:40', price: 5 },
+    cover: 'p-bag',
     items: [
-      { name: 'Croissant de mantequilla', desc: 'Tres días de laminado. Crujiente de verdad.', price: 5 },
-      { name: 'Pain au chocolat', desc: 'Dos barras de chocolate 70 %.', price: 5.5 },
+      { name: 'Croissant de mantequilla', desc: 'Tres días de laminado. Crujiente de verdad.', price: 5, img: 'p-croissant' },
+      { name: 'Pain au chocolat', desc: 'Dos barras de chocolate 70 %.', price: 5.5, img: 'p-pain' },
       { name: 'Cinnamon Roll', desc: 'Canela, cardamomo y glaseado de queso crema.', price: 6 },
       { name: 'Banana Bread', desc: 'Plátano maduro, nuez pecana y mantequilla tostada.', price: 5.5 },
       { name: 'Pastelito de guayaba', desc: 'Hojaldre, guayaba y queso. Un clásico de Miami.', price: 4.5 },
@@ -142,10 +192,10 @@ export const cafeMenu = [
     label: 'Açaí & bowls',
     intro: 'Fruta del día y açaí puro sin azúcar añadido. Granola hecha en casa.',
     featured: { name: 'Toti Açaí Bowl', note: 'Post-reformer', price: 14 },
-    illustration: 'bowl',
+    cover: 'b-acai',
     items: [
-      { name: 'Toti Açaí Bowl', desc: 'Açaí, plátano, fresa, granola y miel de azahar.', price: 14 },
-      { name: 'Pitaya Bowl', desc: 'Pitaya rosa, mango, coco y semillas de cáñamo.', price: 14.5, tags: ['Vegano'] },
+      { name: 'Toti Açaí Bowl', desc: 'Açaí, plátano, fresa, arándanos y granola.', price: 14, img: 'b-acai' },
+      { name: 'Berry Bowl', desc: 'Frutos rojos, coco, semillas de cáñamo y miel.', price: 14.5, img: 'b-pitaya' },
       { name: 'Yogur griego & fruta', desc: 'Fruta de temporada, granola y tahini.', price: 12 },
       { name: 'Chia Pudding', desc: 'Leche de coco, maracuyá y lima.', price: 10, tags: ['Vegano'] },
       { name: 'Tostada de aguacate', desc: 'Pan de masa madre, aguacate, rábano y huevo.', price: 15 },
@@ -155,11 +205,11 @@ export const cafeMenu = [
 
 // ── Pilates ──────────────────────────────────────────────────
 export const classTypes = [
-  { id: 'reformer', name: 'Reformer Signature', desc: 'La clase base de Toti: control, respiración y core.', duration: 50 },
-  { id: 'sculpt', name: 'Reformer Sculpt', desc: 'Más carga, más tempo. Sales temblando, en el buen sentido.', duration: 45 },
-  { id: 'jump', name: 'Jumpboard', desc: 'Cardio de bajo impacto sobre el reformer.', duration: 45 },
-  { id: 'mat', name: 'Mat & Mobility', desc: 'Suelo, aros y pelotas. Movilidad para la semana.', duration: 50 },
-  { id: 'stretch', name: 'Sunset Stretch', desc: 'Estiramiento lento con la luz del atardecer.', duration: 40 },
+  { id: 'reformer', name: 'Reformer Signature', desc: 'La clase base de Toti: control, respiración y core.', duration: 50, img: 'pil-2' },
+  { id: 'sculpt', name: 'Reformer Sculpt', desc: 'Más carga, más tempo. Sales temblando, en el buen sentido.', duration: 45, img: 'pil-5' },
+  { id: 'jump', name: 'Jumpboard', desc: 'Cardio de bajo impacto sobre el reformer.', duration: 45, img: 'pil-3' },
+  { id: 'mat', name: 'Mat & Mobility', desc: 'Suelo, aros y pelotas. Movilidad para la semana.', duration: 50, img: 'pil-mat' },
+  { id: 'stretch', name: 'Sunset Stretch', desc: 'Estiramiento lento con la luz del atardecer.', duration: 40, img: 'pil-4' },
 ];
 
 export const levels = [
@@ -206,28 +256,28 @@ export const saunaBenefits = [
 ];
 
 export const saunaSessions = [
-  { name: 'Ritual de contraste', desc: 'Sauna, agua fría y sala de descanso con infusión.', duration: '60 min', price: 45 },
-  { name: 'Sauna privada', desc: 'La sala solo para ti o para dos. Toalla y bata incluidas.', duration: '45 min', price: 90 },
-  { name: 'Aufguss guiado', desc: 'Sesión de vapor aromático con nuestro saunameister. Jueves y domingos.', duration: '30 min', price: 35 },
+  { img: 'sau-steam', name: 'Ritual de contraste', desc: 'Sauna, agua fría y sala de descanso con infusión.', duration: '60 min', price: 45 },
+  { img: 'sau-towel', name: 'Sauna privada', desc: 'La sala solo para ti o para dos. Toalla y bata incluidas.', duration: '45 min', price: 90 },
+  { img: 'sau-bucket', name: 'Aufguss guiado', desc: 'Sesión de vapor aromático con nuestro saunameister. Jueves y domingos.', duration: '30 min', price: 35 },
 ];
 
 // ── Spa ──────────────────────────────────────────────────────
 export const spaTreatments = [
-  { name: 'Circuito de agua', desc: 'Piscina salina, baño de vapor de eucalipto y jacuzzi exterior.', duration: '90 min', price: 75 },
-  { name: 'Facial Toti Glow', desc: 'Limpieza, enzimas de papaya y luz LED roja.', duration: '60 min', price: 165 },
-  { name: 'Facial esculpido', desc: 'Gua sha, drenaje y masaje bucal. Pómulos de domingo.', duration: '75 min', price: 210 },
-  { name: 'Envoltura de algas', desc: 'Algas del Atlántico y arcilla blanca. Remineralizante.', duration: '50 min', price: 140 },
-  { name: 'Exfoliación de coco y sal', desc: 'Sal marina, aceite de coco y lima. La piel como nueva.', duration: '45 min', price: 120 },
+  { img: 'spa-lap', name: 'Circuito de agua', desc: 'Piscina salina, baño de vapor de eucalipto y jacuzzi exterior.', duration: '90 min', price: 75 },
+  { img: 'spa-hall', name: 'Facial Toti Glow', desc: 'Limpieza, enzimas de papaya y luz LED roja.', duration: '60 min', price: 165 },
+  { img: 'mas-reed', name: 'Facial esculpido', desc: 'Gua sha, drenaje y masaje bucal. Pómulos de domingo.', duration: '75 min', price: 210 },
+  { img: 'spa-water', name: 'Envoltura de algas', desc: 'Algas del Atlántico y arcilla blanca. Remineralizante.', duration: '50 min', price: 140 },
+  { img: 'spa-tub', name: 'Exfoliación de coco y sal', desc: 'Sal marina, aceite de coco y lima. La piel como nueva.', duration: '45 min', price: 120 },
 ];
 
 // ── Masajes ──────────────────────────────────────────────────
 export const massages = [
-  { name: 'Toti Signature', desc: 'Masaje de cuerpo completo que mezcla sueco, tejido profundo y estiramientos.', durations: [['60 min', 160], ['90 min', 220]] },
-  { name: 'Tejido profundo', desc: 'Presión firme para espalda, cuello y piernas cansadas.', durations: [['60 min', 170], ['90 min', 235]] },
-  { name: 'Piedras calientes', desc: 'Basalto volcánico a 50 °C y aceite de sésamo templado.', durations: [['75 min', 195]] },
-  { name: 'Drenaje linfático', desc: 'Técnica manual suave para desinflamar. Ideal tras un vuelo.', durations: [['60 min', 175]] },
-  { name: 'Prenatal', desc: 'A partir del segundo trimestre, con cojines adaptados.', durations: [['60 min', 165]] },
-  { name: 'Masaje para dos', desc: 'Cabina doble, dos terapeutas y una copa de cava al final.', durations: [['60 min', 330], ['90 min', 450]] },
+  { img: 'mas-oil', name: 'Toti Signature', desc: 'Masaje de cuerpo completo que mezcla sueco, tejido profundo y estiramientos.', durations: [['60 min', 160], ['90 min', 220]] },
+  { img: 'mas-hands', name: 'Tejido profundo', desc: 'Presión firme para espalda, cuello y piernas cansadas.', durations: [['60 min', 170], ['90 min', 235]] },
+  { img: 'mas-stone', name: 'Piedras calientes', desc: 'Basalto volcánico a 50 °C y aceite de sésamo templado.', durations: [['75 min', 195]] },
+  { img: 'mas-leaf', name: 'Drenaje linfático', desc: 'Técnica manual suave para desinflamar. Ideal tras un vuelo.', durations: [['60 min', 175]] },
+  { img: 'mas-room', name: 'Prenatal', desc: 'A partir del segundo trimestre, con cojines adaptados.', durations: [['60 min', 165]] },
+  { img: 'mas-reed', name: 'Masaje para dos', desc: 'Cabina doble, dos terapeutas y una copa de cava al final.', durations: [['60 min', 330], ['90 min', 450]] },
 ];
 
 // ── Membresías ───────────────────────────────────────────────
