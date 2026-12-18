@@ -288,14 +288,6 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
-    "scroll-world": {
-      "commit": "71cc36d3bb150248ae36a2c552f9cbf88802a79c",
-      "computedHash": "ca5e49b821f551c037255c106d807f4ae792da2344a8e18e49a3925f650621d9",
-      "installMode": "copy",
-      "skillPath": "skills/scroll-world/SKILL.md",
-      "source": "oso95/scroll-world",
-      "sourceType": "github"
-    },
     "state-machine": {
       "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
       "computedHash": "7324fcb44963a15e2e0fea41c249433bd097b393c5f3a07cba84be9dd37a4110",
